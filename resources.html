@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resources | HeartHost</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d12;color:#eee;font-family:Arial,sans-serif}
+header{height:70px;background:#11141c;border-bottom:1px solid #292d38;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+.logo{font-size:23px;font-weight:bold}.logo span{color:#ed4054}
+a{color:#aaa;text-decoration:none}
+main{max-width:1050px;margin:40px auto;padding:0 20px}
+h1{font-size:28px;margin-bottom:8px}
+.muted{color:#9296a3;font-size:14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:25px}
+.card{background:#141720;border:1px solid #292d38;border-radius:9px;padding:22px}
+.card h3{font-size:15px;color:#bbb;font-weight:normal}
+.value{font-size:29px;font-weight:bold;margin:16px 0 7px}
+.small{font-size:12px;color:#9296a3}
+.bar{height:8px;background:#292e3a;border-radius:10px;margin-top:18px;overflow:hidden}
+.fill{height:100%;width:0;background:#e83d52;border-radius:10px}
+.status{display:inline-block;margin-top:25px;background:#211b15;color:#d6b58a;padding:12px 15px;border-radius:5px;font-size:13px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Heart<span>Host</span></div>
+<a href="dashboard.html">← Dashboard</a>
+</header>
+<main>
+<h1>Server Resources</h1>
+<p class="muted">Monitor your server's hardware usage and resource limits.</p>
+
+<div class="grid">
+<div class="card">
+<h3>Memory (RAM)</h3>
+<div class="value">-- GB</div>
+<div class="small">Usage / Total allocated</div>
+<div class="bar"><div class="fill"></div></div>
+</div>
+
+<div class="card">
+<h3>CPU Usage</h3>
+<div class="value">-- %</div>
+<div class="small">Current processor usage</div>
+<div class="bar"><div class="fill"></div></div>
+</div>
+
+<div class="card">
+<h3>Disk Storage</h3>
+<div class="value">-- GB</div>
+<div class="small">Used / Total available</div>
+<div class="bar"><div class="fill"></div></div>
+</div>
+
+<div class="card">
+<h3>Online Players</h3>
+<div class="value">-- / --</div>
+<div class="small">Currently connected players</div>
+<div class="bar"><div class="fill"></div></div>
+</div>
+</div>
+
+<div class="status">Waiting for server hardware connection</div>
+<p class="muted" style="margin-top:18px">Live statistics will appear after HeartHost is connected to real server hardware and monitoring services.</p>
+</main>
+</body>
+</html>
