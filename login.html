@@ -5,7 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HeartHost | Login</title>
-
   <style>
     * { box-sizing: border-box; }
 
@@ -72,8 +71,6 @@
       color: white;
     }
 
-    #submit:disabled { opacity: .6; }
-
     #message {
       font-size: 14px;
       min-height: 20px;
@@ -83,141 +80,117 @@
     a { color: #e34b55; }
   </style>
 </head>
-
 <body>
 
-  <div class="login-box">
-    <h1>Heart<span>Host</span></h1>
-    <p>Manage your Minecraft servers.</p>
+<div class="login-box">
+  <h1>Heart<span>Host</span></h1>
+  <p>Manage your Minecraft servers.</p>
 
-    <div class="tabs">
-      <button id="loginTab" class="active" type="button">
-        Login
-      </button>
-
-      <button id="registerTab" type="button">
-        Register
-      </button>
-    </div>
-
-    <form id="authForm">
-      <input
-        id="email"
-        type="email"
-        placeholder="Email address"
-        required
-      >
-
-      <input
-        id="password"
-        type="password"
-        placeholder="Password (minimum 6 characters)"
-        minlength="6"
-        required
-      >
-
-      <button id="submit" type="submit">Login</button>
-    </form>
-
-    <p id="message"></p>
-    <p><a href="index.html">Back to website</a></p>
+  <div class="tabs">
+    <button id="loginTab" class="active" type="button">Login</button>
+    <button id="registerTab" type="button">Register</button>
   </div>
 
-  <script type="module">
-    import { createClient } from
-      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+  <form id="authForm">
+    <input id="email" type="email" placeholder="Email address" required>
+    <input id="password" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required>
+    <button id="submit" type="submit">Login</button>
+  </form>
 
-    const SUPABASE_URL =
-      "https://cksjlpgjxnccwtsbtakg.supabase.co";
+  <p id="message"></p>
+  <p><a href="index.html">Back to website</a></p>
+</div>
 
-    // SUPABASE LEGACY ANON KEY
-    const SUPABASE_PUBLISHABLE_KEY =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNrc2pscGdqeG5jY3d0c2J0YWtnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MjA0NzIsImV4cCI6MjExMjM5NjQ3Mn0.vM5FGPy4jdj7QfN7FZNVecz1bO8hSRN9a5fCS9oDoEQ";
+<script type="module">
+  import { createClient } from
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-    const supabase = createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
+  const SUPABASE_URL =
+    "https://cksjlpgjxnccwtsbtakg.supabase.co";
 
-    let mode = "login";
+  // PASTE YOUR NEW KEY ON THE NEXT LINE
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_2llPilBQR7x_sYoCwaBFXg_-mBxAGjz";
 
-    const loginTab = document.getElementById("loginTab");
-    const registerTab = document.getElementById("registerTab");
-    const submit = document.getElementById("submit");
-    const message = document.getElementById("message");
+  const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
 
-    loginTab.onclick = () => {
-      mode = "login";
-      loginTab.classList.add("active");
-      registerTab.classList.remove("active");
-      submit.textContent = "Login";
-      message.textContent = "";
-    };
+  let mode = "login";
 
-    registerTab.onclick = () => {
-      mode = "register";
-      registerTab.classList.add("active");
-      loginTab.classList.remove("active");
-      submit.textContent = "Create Account";
-      message.textContent = "";
-    };
+  const loginTab = document.getElementById("loginTab");
+  const registerTab = document.getElementById("registerTab");
+  const submit = document.getElementById("submit");
+  const message = document.getElementById("message");
 
-    document.getElementById("authForm").onsubmit =
-      async (event) => {
-        event.preventDefault();
+  loginTab.onclick = () => {
+    mode = "login";
+    loginTab.classList.add("active");
+    registerTab.classList.remove("active");
+    submit.textContent = "Login";
+    message.textContent = "";
+  };
 
-        const email =
-          document.getElementById("email").value.trim();
+  registerTab.onclick = () => {
+    mode = "register";
+    registerTab.classList.add("active");
+    loginTab.classList.remove("active");
+    submit.textContent = "Create Account";
+    message.textContent = "";
+  };
 
-        const password =
-          document.getElementById("password").value;
+  document.getElementById("authForm").onsubmit =
+    async (event) => {
+      event.preventDefault();
 
-        message.textContent = "Please wait...";
-        submit.disabled = true;
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
 
-        try {
-          let result;
+      message.textContent = "Please wait...";
+      submit.disabled = true;
 
-          if (mode === "register") {
-            result = await supabase.auth.signUp({
-              email,
-              password,
-              options: {
-                emailRedirectTo:
-                  "https://arhamgamer66.github.io/HeartHost/login.html"
-              }
-            });
-          } else {
-            result = await supabase.auth.signInWithPassword({
-              email,
-              password
-            });
-          }
+      try {
+        let result;
 
-          if (result.error) {
-            throw result.error;
-          }
-
-          if (mode === "register" && !result.data.session) {
-            message.textContent =
-              "Account created! Check your email to confirm your account.";
-          } else {
-            window.location.href = "dashboard.html";
-          }
-
-        } catch (error) {
-          message.textContent = error.message;
-        } finally {
-          submit.disabled = false;
+        if (mode === "register") {
+          result = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo:
+                "https://arhamgamer66.github.io/HeartHost/login.html"
+            }
+          });
+        } else {
+          result = await supabase.auth.signInWithPassword({
+            email,
+            password
+          });
         }
-      };
 
-    const { data, error } = await supabase.auth.getSession();
+        if (result.error) throw result.error;
 
-    if (!error && data.session) {
-      window.location.href = "dashboard.html";
-    }
-  </script>
+        if (mode === "register" && !result.data.session) {
+          message.textContent =
+            "Account created! Check your email to confirm your account.";
+        } else {
+          window.location.href = "dashboard.html";
+        }
+
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        submit.disabled = false;
+      }
+    };
+
+  const { data, error } = await supabase.auth.getSession();
+
+  if (!error && data.session) {
+    window.location.href = "dashboard.html";
+  }
+</script>
 
 </body>
 </html>
