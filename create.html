@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create Server | HeartHost</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d12;color:#eee;font-family:Arial,sans-serif}
+header{height:70px;background:#11141c;border-bottom:1px solid #292d38;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+.logo{font-size:23px;font-weight:bold}.logo span{color:#ed4054}
+a{color:#aaa;text-decoration:none}
+main{max-width:760px;margin:40px auto;padding:0 20px}
+h1{font-size:28px;margin-bottom:8px}
+.muted{color:#9296a3;font-size:14px;line-height:1.6}
+.panel{background:#141720;border:1px solid #292d38;border-radius:9px;padding:25px;margin-top:25px}
+label{display:block;color:#bbb;font-size:13px;margin:20px 0 9px}
+input,select{width:100%;padding:14px;background:#0b0d12;color:white;border:1px solid #343846;border-radius:5px}
+button{margin-top:25px;background:#e83d52;color:white;border:0;padding:14px 20px;border-radius:5px;font-weight:bold;cursor:pointer;width:100%}
+.notice{background:#211b15;border:1px solid #57432c;color:#d6b58a;padding:15px;border-radius:6px;font-size:13px;line-height:1.6;margin-top:20px}
+#result{margin-top:18px;color:#e1b875;font-size:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Heart<span>Host</span></div>
+<a href="dashboard.html">← Dashboard</a>
+</header>
+<main>
+<h1>Create a Minecraft Server</h1>
+<p class="muted">Set up your new server with HeartHost.</p>
+
+<div class="panel">
+<label for="serverName">Server Name</label>
+<input id="serverName" maxlength="24" placeholder="My Minecraft Server">
+
+<label for="software">Server Software</label>
+<select id="software">
+<option>Paper</option>
+<option>Purpur</option>
+<option>Spigot</option>
+<option>Vanilla</option>
+<option>Fabric</option>
+<option>Forge</option>
+</select>
+
+<label for="version">Minecraft Version</label>
+<select id="version">
+<option>1.21.11</option>
+<option>1.21.10</option>
+<option>1.21.8</option>
+<option>1.21.4</option>
+<option>1.21.1</option>
+<option>1.20.6</option>
+<option>1.20.4</option>
+<option>1.20.1</option>
+<option>1.19.4</option>
+<option>1.18.2</option>
+<option>1.16.5</option>
+<option>1.12.2</option>
+</select>
+
+<label for="ram">RAM Allocation</label>
+<select id="ram">
+<option value="2">2 GB</option>
+<option value="4">4 GB</option>
+<option value="6">6 GB</option>
+<option value="8">8 GB</option>
+<option value="10">10 GB</option>
+<option value="12">12 GB</option>
+</select>
+
+<div class="notice">
+<strong>Resource availability:</strong> RAM and storage options are design previews. Actual limits depend on the hardware HeartHost has available.
+</div>
+
+<button onclick="createServer()">Create Server</button>
+<div id="result"></div>
+</div>
+</main>
+<script>
+function createServer(){
+const name=document.getElementById("serverName").value.trim();
+const software=document.getElementById("software").value;
+const version=document.getElementById("version").value;
+const ram=document.getElementById("ram").value;
+const result=document.getElementById("result");
+
+if(!name){
+alert("Please enter a server name.");
+return;
+}
+
+result.textContent="Your setup preview: "+name+" | "+software+" | Minecraft "+version+" | "+ram+" GB RAM. Server creation is not connected to hosting hardware yet.";
+}
+</script>
+</body>
+</html>
