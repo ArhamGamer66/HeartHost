@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plugin Manager | HeartHost</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d12;color:#eee;font-family:Arial,sans-serif}
+header{height:70px;background:#11141c;border-bottom:1px solid #292d38;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+.logo{font-size:23px;font-weight:bold}.logo span{color:#ed4054}
+header a{color:#aaa;text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:40px auto;padding:0 20px}
+h1{font-size:28px;margin-bottom:8px}
+.muted{color:#9296a3;font-size:14px;line-height:1.7}
+.tabs{display:flex;gap:22px;border-bottom:1px solid #303440;margin-top:30px}
+.tab{padding:14px 4px;color:#9296a3;cursor:pointer;font-size:14px}
+.tab.active{color:#ed4054;border-bottom:2px solid #ed4054}
+.panel{background:#141720;border:1px solid #292d38;border-radius:9px;padding:23px;margin-top:22px}
+.search{display:flex;gap:10px;margin:20px 0}
+input[type=text]{flex:1;min-width:0;background:#0b0d12;border:1px solid #343846;border-radius:5px;padding:13px;color:white}
+button{background:#e83d52;color:white;border:0;padding:12px 17px;border-radius:5px;font-weight:bold;cursor:pointer}
+button.secondary{background:#292d38}
+.plugin{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 0;border-bottom:1px solid #292d38}
+.plugin:last-child{border:0}
+.plugin h3{font-size:15px;margin-bottom:5px}
+.plugin p{color:#9296a3;font-size:12px}
+#upload{display:none}
+.upload{border:1px dashed #51596b;border-radius:8px;padding:35px;text-align:center;margin-top:20px}
+.upload p{font-size:13px;color:#9296a3;margin:10px 0 18px}
+.note{color:#9296a3;font-size:12px;margin-top:20px;line-height:1.7}
+.hidden{display:none}
+@media(max-width:600px){.plugin{align-items:flex-start;flex-direction:column}.search{flex-wrap:wrap}.search input{width:100%;flex:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Heart<span>Host</span></div>
+<a href="dashboard.html">← Dashboard</a>
+</header>
+
+<main>
+<h1>Plugin Manager</h1>
+<p class="muted">Discover plugins, upload your own files and manage server extensions.</p>
+
+<div class="tabs">
+<div class="tab active" onclick="showTab('discover',this)">Discover</div>
+<div class="tab" onclick="showTab('uploadPanel',this)">Upload Plugin</div>
+<div class="tab" onclick="showTab('installed',this)">Installed</div>
+</div>
+
+<section id="discover" class="panel">
+<h2>Find Minecraft Plugins</h2>
+<p class="muted">Search for plugins from supported plugin platforms.</p>
+<div class="search">
+<input type="text" id="searchInput" placeholder="Search plugins...">
+<button onclick="searchPlugins()">Search</button>
+</div>
+<div id="results">
+<div class="plugin"><div><h3>EssentialsX</h3><p>Common server commands and utilities.</p></div><button onclick="notConnected()">Install</button></div>
+<div class="plugin"><div><h3>LuckPerms</h3><p>Permission and group management.</p></div><button onclick="notConnected()">Install</button></div>
+<div class="plugin"><div><h3>WorldEdit</h3><p>In-game world editing tools.</p></div><button onclick="notConnected()">Install</button></div>
+<div class="plugin"><div><h3>PlaceholderAPI</h3><p>Placeholder support for other plugins.</p></div><button onclick="notConnected()">Install</button></div>
+</div>
+<p class="note">Plugin listings are examples. Real plugin search, compatibility checks and installation will be connected later.</p>
+</section>
+
+<section id="uploadPanel" class="panel hidden">
+<h2>Upload a Plugin</h2>
+<p class="muted">Select a Minecraft plugin .jar file from your computer.</p>
+<div class="upload">
+<h3>Choose plugin file</h3>
+<p>Only select plugin files from sources you trust.</p>
+<button onclick="document.getElementById('upload').click()">Choose .JAR File</button>
+<input id="upload" type="file" accept=".jar" onchange="showFile(this)">
+<p id="fileResult"></p>
+</div>
+<p class="note">Selecting a file does not upload it to a server yet. Server connection is required.</p>
+</section>
+
+<section id="installed" class="panel hidden">
+<h2>Installed Plugins</h2>
+<p class="muted">Plugins currently installed on your Minecraft server.</p>
+<div class="plugin"><div><h3>No plugins connected</h3><p>Your installed plugins will appear here after server connection.</p></div></div>
+</section>
+</main>
+
+<script>
+function showTab(id,element){
+document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+element.classList.add('active');
+}
+function notConnected(){
+alert("The hosting machine is not connected yet. Plugin installation will be enabled after infrastructure setup.");
+}
+function searchPlugins(){
+const q=document.getElementById('searchInput').value.trim();
+if(!q){alert("Enter a plugin name first.");return;}
+alert("Live plugin search for '"+q+"' will be connected in a later step.");
+}
+function showFile(input){
+const file=input.files[0];
+if(file){
+document.getElementById('fileResult').textContent=
+file.name+" selected ("+(file.size/1024/1024).toFixed(2)+" MB). Upload is not connected yet.";
+}
+}
+</script>
+</body>
+</html>
