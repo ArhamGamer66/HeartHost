@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | HeartHost</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d12;color:#eee;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+aside{width:235px;background:#11141c;border-right:1px solid #292d38;padding:25px 16px;flex-shrink:0}
+.logo{font-size:24px;font-weight:bold;padding:5px 10px 30px}
+.logo span{color:#ed4054}
+.menu-title{font-size:10px;color:#707584;letter-spacing:2px;padding:15px 10px}
+nav a{display:block;padding:12px 13px;color:#a9acb7;text-decoration:none;border-radius:6px;margin:4px 0;font-size:14px}
+nav a.active,nav a:hover{background:#29202a;color:#f05a6b}
+main{flex:1;min-width:0}
+header{height:75px;border-bottom:1px solid #292d38;display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+header p{font-size:14px;color:#aaa}
+header strong{color:#fff}
+.content{padding:30px;max-width:1300px;margin:auto}
+h1{font-size:26px;margin-bottom:7px}
+.muted{color:#9296a3;font-size:14px}
+.server-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:28px}
+.status{color:#55c878;font-size:12px;background:#14271c;padding:7px 12px;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}
+.card{background:#141720;border:1px solid #292d38;border-radius:9px;padding:20px}
+.card small{color:#9296a3}
+.card h2{font-size:25px;margin-top:12px}
+.card p{font-size:12px;color:#858b98;margin-top:5px}
+.console{background:#090b10;border:1px solid #292d38;border-radius:9px;overflow:hidden;margin-top:20px}
+.console-head{padding:16px 19px;background:#151923;border-bottom:1px solid #292d38;display:flex;justify-content:space-between}
+.console-body{height:230px;padding:20px;font-family:monospace;color:#9bca9f;font-size:13px;line-height:2;overflow:auto}
+.command{display:flex;gap:10px;margin-top:12px}
+.command input{flex:1;min-width:0;background:#141720;border:1px solid #333846;color:white;padding:12px;border-radius:5px}
+.command button,.action{background:#e83d52;border:0;color:white;padding:11px 16px;border-radius:5px;cursor:pointer}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.action.stop{background:#343946}
+.quick{margin-top:25px}
+.quick h2{font-size:19px;margin-bottom:15px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.quick a{background:#141720;border:1px solid #292d38;padding:18px;border-radius:8px;color:white;text-decoration:none;font-size:14px}
+.quick a:hover{border-color:#ed4054}
+footer{padding:30px;color:#707584;font-size:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.layout{display:block}aside{width:100%;padding:12px}aside .logo{padding:5px 10px 15px}nav{display:flex;flex-wrap:wrap}nav a{padding:9px;font-size:12px} .menu-title{display:none}header{padding:0 18px}.content{padding:20px}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<div class="logo">Heart<span>Host</span></div>
+<div class="menu-title">CONTROL PANEL</div>
+<nav>
+<a href="dashboard.html" class="active">▦ Overview</a>
+<a href="console.html">⌨ Console</a>
+<a href="files.html">▤ File Manager</a>
+<a href="worlds.html">◈ Worlds</a>
+<a href="plugins.html">▣ Plugins</a>
+<a href="software.html">⚙ Software & Version</a>
+<a href="resources.html">▤ Resources</a>
+</nav>
+<div class="menu-title">ACCOUNT</div>
+<nav><a href="index.html">← Back to Website</a></nav>
+</aside>
+
+<main>
+<header>
+<p>My Servers / <strong>Overview</strong></p>
+<p>HeartHost Account</p>
+</header>
+
+<div class="content">
+<div class="server-head">
+<div>
+<h1>My Minecraft Server</h1>
+<p class="muted">Your server control center</p>
+</div>
+<span class="status">● Demo Panel</span>
+</div>
+
+<div class="actions">
+<button class="action" onclick="alert('Real server connection is not set up yet.')">Start</button>
+<button class="action stop" onclick="alert('Real server connection is not set up yet.')">Stop</button>
+<button class="action stop" onclick="alert('Real server connection is not set up yet.')">Restart</button>
+</div>
+
+<div class="grid">
+<div class="card"><small>Memory / RAM</small><h2>-- GB</h2><p>Waiting for hardware connection</p></div>
+<div class="card"><small>Disk Storage</small><h2>-- GB</h2><p>Waiting for hardware connection</p></div>
+<div class="card"><small>CPU Usage</small><h2>-- %</h2><p>Waiting for hardware connection</p></div>
+<div class="card"><small>Players Online</small><h2>-- / --</h2><p>Server not connected</p></div>
+</div>
+
+<div class="console">
+<div class="console-head"><strong>Server Console</strong><span class="muted">Preview</span></div>
+<div class="console-body">
+HeartHost Control Panel<br>
+Welcome to your server dashboard.<br>
+Server connection: Not configured.<br>
+Waiting for server infrastructure...
+</div>
+</div>
+
+<div class="quick">
+<h2>Server Management</h2>
+<div class="quick-grid">
+<a href="console.html">⌨<br><br>Console</a>
+<a href="files.html">▤<br><br>File Manager</a>
+<a href="worlds.html">◈<br><br>World Manager</a>
+<a href="plugins.html">▣<br><br>Plugin Manager</a>
+<a href="software.html">⚙<br><br>Software & Versions</a>
+<a href="resources.html">▤<br><br>Resource Usage</a>
+</div>
+</div>
+</div>
+<footer>HeartHost © 2026 — Control Panel</footer>
+</main>
+</div>
+</body>
+</html>
