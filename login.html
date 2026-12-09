@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | HeartHost</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d12;color:white;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.container{width:100%;max-width:410px;background:#141720;border:1px solid #292d38;border-radius:12px;padding:35px}
+.logo{text-align:center;font-size:27px;font-weight:bold;margin-bottom:12px}
+.logo span{color:#ed4054}
+.subtitle{text-align:center;color:#92939e;font-size:14px;margin-bottom:30px}
+.tabs{display:flex;border-bottom:1px solid #303440;margin-bottom:25px}
+.tab{width:50%;padding:13px;text-align:center;color:#888;cursor:pointer}
+.tab.active{color:#ed4054;border-bottom:2px solid #ed4054}
+label{display:block;font-size:13px;margin:17px 0 8px;color:#ccc}
+input{width:100%;padding:14px;background:#0b0d12;border:1px solid #343846;border-radius:6px;color:white;outline:none}
+input:focus{border-color:#ed4054}
+button{width:100%;margin-top:24px;padding:14px;background:#e83d52;color:white;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
+button:hover{background:#c72d42}
+.note{font-size:12px;color:#888;text-align:center;line-height:1.6;margin-top:18px}
+.back{display:block;text-align:center;color:#aaa;text-decoration:none;font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">Heart<span>Host</span></div>
+<p class="subtitle">Your Minecraft hosting starts here.</p>
+
+<div class="tabs">
+<div class="tab active" id="loginTab" onclick="showForm('login')">Login</div>
+<div class="tab" id="registerTab" onclick="showForm('register')">Register</div>
+</div>
+
+<form onsubmit="event.preventDefault();alert('Account authentication is not connected yet.');">
+<div id="nameField" style="display:none">
+<label>Username</label>
+<input type="text" placeholder="Choose a username">
+</div>
+
+<label>Email address</label>
+<input type="email" placeholder="you@example.com" required>
+
+<label>Password</label>
+<input type="password" placeholder="Enter your password" required>
+
+<button type="submit" id="submitButton">Login</button>
+</form>
+
+<p class="note">Account registration and secure login will be connected in a later step.</p>
+<a href="index.html" class="back">← Back to HeartHost</a>
+</div>
+
+<script>
+function showForm(type){
+const register=type==="register";
+document.getElementById("nameField").style.display=register?"block":"none";
+document.getElementById("submitButton").textContent=register?"Create Account":"Login";
+document.getElementById("loginTab").classList.toggle("active",!register);
+document.getElementById("registerTab").classList.toggle("active",register);
+}
+</script>
+</body>
+</html>
