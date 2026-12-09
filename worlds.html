@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Manager | HeartHost</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d12;color:#eee;font-family:Arial,sans-serif}
+header{height:70px;background:#11141c;border-bottom:1px solid #292d38;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+.logo{font-size:23px;font-weight:bold}.logo span{color:#ed4054}
+header a{color:#aaa;text-decoration:none}
+main{max-width:1050px;margin:40px auto;padding:0 20px}
+h1{font-size:28px;margin-bottom:8px}
+.muted{color:#9296a3;font-size:14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:30px 0}
+.card{background:#141720;border:1px solid #292d38;border-radius:9px;padding:25px}
+.card h2{font-size:18px;margin-bottom:12px}
+.card p{font-size:13px;color:#9296a3;line-height:1.7;margin-bottom:20px}
+button{background:#e83d52;color:white;border:0;padding:12px 17px;border-radius:5px;font-weight:bold;cursor:pointer}
+button.secondary{background:#292d38}
+.upload{border:1px dashed #51596b;border-radius:9px;padding:35px 20px;text-align:center;background:#12151d}
+.upload h2{font-size:19px;margin-bottom:10px}
+.upload p{color:#9296a3;font-size:13px;margin-bottom:18px}
+input{display:none}
+.worldlist{background:#141720;border:1px solid #292d38;border-radius:9px;margin-top:25px;padding:22px}
+.worldlist h2{font-size:18px;margin-bottom:15px}
+.empty{color:#9296a3;font-size:13px;padding:20px;text-align:center}
+footer{text-align:center;color:#777;font-size:12px;padding:35px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Heart<span>Host</span></div>
+<a href="dashboard.html">← Dashboard</a>
+</header>
+
+<main>
+<h1>World Manager</h1>
+<p class="muted">Manage your Minecraft worlds. Upload existing worlds or prepare new ones for your server.</p>
+
+<div class="grid">
+<div class="card">
+<h2>↑ Upload a World</h2>
+<p>Select a world archive from your computer. ZIP files can be prepared for uploading to your server.</p>
+<button onclick="document.getElementById('worldUpload').click()">Choose World File</button>
+<input type="file" id="worldUpload" accept=".zip" onchange="selectedFile(this,'uploadResult')">
+<p id="uploadResult" style="margin-top:15px"></p>
+</div>
+
+<div class="card">
+<h2>↓ Download a World</h2>
+<p>Download a backup of your existing Minecraft world. This feature requires a connected server.</p>
+<button class="secondary" onclick="alert('Connect your Minecraft server to download worlds.')">Download World</button>
+</div>
+</div>
+
+<div class="upload">
+<h2>World Import</h2>
+<p>Choose a ZIP archive containing your Minecraft world files.</p>
+<button onclick="document.getElementById('importWorld').click()">Select ZIP Archive</button>
+<input type="file" id="importWorld" accept=".zip" onchange="selectedFile(this,'importResult')">
+<p id="importResult" style="margin-top:15px"></p>
+</div>
+
+<div class="worldlist">
+<h2>Your Worlds</h2>
+<div class="empty">No Minecraft worlds connected yet.<br>Worlds will appear here once your server is connected.</div>
+</div>
+</main>
+
+<footer>HeartHost © 2026 — World Manager</footer>
+
+<script>
+function selectedFile(input,target){
+const file=input.files[0];
+if(file){
+document.getElementById(target).textContent=
+file.name+" selected ("+(file.size/1024/1024).toFixed(2)+" MB). Server upload is not connected yet.";
+}
+}
+</script>
+</body>
+</html>
