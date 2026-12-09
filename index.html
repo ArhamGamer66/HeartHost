@@ -5,127 +5,467 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HeartHost - Minecraft Server Hosting</title>
+<meta name="description" content="HeartHost Minecraft server hosting platform. Manage servers, worlds, plugins and versions in one place.">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#0b0d12;color:#f4f4f5}
-header{height:75px;border-bottom:1px solid #242630;display:flex;align-items:center;justify-content:space-between;padding:0 8%;background:#101219}
-.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
-.logo span{color:#ed4054}
-nav{display:flex;gap:25px}
-nav a{color:#aaa;text-decoration:none;font-size:14px}
-nav a:hover{color:white}
-.btn{background:#e83d52;color:white;padding:13px 20px;border:0;border-radius:6px;text-decoration:none;font-weight:bold;cursor:pointer}
-.btn:hover{background:#c72d42}
-.hero{padding:110px 9%;background:radial-gradient(ellipse at 75% 40%,#321721 0%,#141018 35%,#0b0d12 75%)}
-.tag{color:#f05a6b;font-size:12px;font-weight:bold;letter-spacing:2px}
-h1{font-size:clamp(42px,6vw,70px);line-height:1.08;margin:20px 0}
-h1 span{color:#ed4054}
-.hero p{color:#a5a5af;max-width:540px;line-height:1.8;margin-bottom:30px}
-.buttons{display:flex;gap:12px;flex-wrap:wrap}
-.secondary{border:1px solid #383a45;padding:13px 20px;border-radius:6px;color:white;text-decoration:none}
-.section{padding:65px 9%}
-.section h2{font-size:29px;margin-bottom:12px}
-.sub{color:#92939e;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:#141720;border:1px solid #292d38;border-radius:9px;padding:25px}
-.card h3{margin:12px 0}
-.card p{font-size:14px;color:#999;line-height:1.7}
-.number{color:#ed4054;font-size:12px;font-weight:bold}
-.plan{border:1px solid #303440;background:#141720;border-radius:9px;padding:25px}
-.plan h3{font-size:21px;margin-bottom:12px}
-.plan p{color:#999;font-size:14px;line-height:1.7}
-.plan .price{font-size:27px;font-weight:bold;margin:15px 0}
-.plan ul{list-style:none;color:#aaa;font-size:14px;line-height:2.2;margin:15px 0}
-.panel{background:#141720;border:1px solid #292d38;border-radius:9px;padding:25px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-footer{border-top:1px solid #252832;padding:30px 9%;color:#777;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:750px){
-header{height:auto;padding:20px 5%;flex-direction:column;gap:18px}
-nav{gap:13px;flex-wrap:wrap;justify-content:center}
-nav a{font-size:12px}
-.hero{padding:75px 7%}
-.section{padding:45px 7%}
-.grid{grid-template-columns:1fr}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0b0d12;
+    color:#f1f1f1;
+    font-family:Arial,sans-serif;
+}
+
+header{
+    height:75px;
+    background:#11141c;
+    border-bottom:1px solid #292d38;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 7%;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:bold;
+    color:white;
+    text-decoration:none;
+}
+
+.logo span{
+    color:#ed4054;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+nav a{
+    color:#aaa;
+    text-decoration:none;
+    font-size:13px;
+}
+
+nav a:hover{
+    color:white;
+}
+
+nav .login{
+    color:white;
+    border:1px solid #454957;
+    padding:10px 17px;
+    border-radius:5px;
+}
+
+.hero{
+    max-width:1150px;
+    margin:auto;
+    padding:110px 25px 100px;
+}
+
+.tag{
+    color:#ed7180;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:23px;
+}
+
+.hero h1{
+    font-size:55px;
+    line-height:1.12;
+    max-width:750px;
+    letter-spacing:-2px;
+}
+
+.hero h1 span{
+    color:#ed4054;
+}
+
+.hero p{
+    color:#a0a5b1;
+    max-width:580px;
+    line-height:1.8;
+    font-size:15px;
+    margin-top:22px;
+}
+
+.buttons{
+    display:flex;
+    gap:12px;
+    margin-top:32px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 21px;
+    border-radius:5px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.primary{
+    background:#e83d52;
+    color:white;
+}
+
+.primary:hover{
+    background:#c92e43;
+}
+
+.secondary{
+    border:1px solid #3a3f4c;
+    color:white;
+}
+
+.section{
+    max-width:1150px;
+    margin:auto;
+    padding:65px 25px;
+}
+
+.section-title{
+    font-size:28px;
+    margin-bottom:12px;
+}
+
+.section-desc{
+    color:#9296a3;
+    font-size:14px;
+    line-height:1.7;
+    max-width:650px;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+    margin-top:30px;
+}
+
+.feature{
+    background:#141720;
+    border:1px solid #292d38;
+    padding:24px;
+    border-radius:8px;
+}
+
+.feature h3{
+    font-size:16px;
+    margin-bottom:12px;
+}
+
+.feature p{
+    color:#9296a3;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.plans{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+    margin-top:30px;
+}
+
+.plan{
+    background:#141720;
+    border:1px solid #292d38;
+    padding:27px;
+    border-radius:8px;
+}
+
+.plan h3{
+    font-size:19px;
+    margin-bottom:12px;
+}
+
+.plan .price{
+    font-size:29px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.plan p{
+    color:#9296a3;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.plan a{
+    display:inline-block;
+    margin-top:20px;
+    color:#ed7180;
+    text-decoration:none;
+    font-size:13px;
+}
+
+.status-section{
+    background:#141720;
+    border:1px solid #292d38;
+    border-radius:9px;
+    padding:28px;
+    margin-top:25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.status-section p{
+    color:#9296a3;
+    font-size:13px;
+    margin-top:8px;
+}
+
+.status-link{
+    color:white;
+    background:#242936;
+    padding:12px 17px;
+    border-radius:5px;
+    text-decoration:none;
+    font-size:13px;
+}
+
+.about{
+    background:#11141c;
+    border-top:1px solid #292d38;
+    border-bottom:1px solid #292d38;
+}
+
+footer{
+    padding:35px 7%;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+    color:#777f90;
+    font-size:12px;
+}
+
+footer a{
+    color:#aaa;
+    text-decoration:none;
+    margin-left:15px;
+}
+
+@media(max-width:800px){
+    header{
+        height:auto;
+        padding:20px;
+        align-items:flex-start;
+        gap:20px;
+        flex-direction:column;
+    }
+
+    nav{
+        gap:15px;
+        flex-wrap:wrap;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .features{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px){
+    .features,.plans{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:34px;
+    }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">Heart<span>Host</span></div>
+
+<a href="index.html" class="logo">
+Heart<span>Host</span>
+</a>
+
 <nav>
 <a href="index.html">Home</a>
 <a href="#features">Features</a>
 <a href="#plans">Plans</a>
+<a href="server.html">Server Status</a>
 <a href="#about">About</a>
-<a href="login.html">Login</a>
+<a href="login.html" class="login">Login</a>
 </nav>
-<a class="btn" href="login.html">Get Started</a>
+
 </header>
 
 <section class="hero">
-<div class="tag">MINECRAFT SERVER HOSTING</div>
-<h1>Your server.<br><span>Your rules.</span></h1>
-<p>Create your own Minecraft server with an easy control panel. Manage worlds, plugins, versions and server settings from one place.</p>
+
+<div class="tag">Minecraft Server Management</div>
+
+<h1>
+Your server.<br>
+Your world.<br>
+<span>Your control.</span>
+</h1>
+
+<p>
+Welcome to HeartHost. A place to manage your Minecraft servers,
+worlds, plugins and software from one simple control panel.
+</p>
+
 <div class="buttons">
-<a class="btn" href="login.html">Create a Server</a>
-<a class="secondary" href="#features">Explore Features</a>
+<a href="login.html" class="btn primary">Get Started</a>
+<a href="server.html" class="btn secondary">Server Status</a>
 </div>
+
 </section>
 
 <section class="section" id="features">
-<h2>Everything in one panel.</h2>
-<p class="sub">The tools you need to manage your Minecraft server.</p>
-<div class="grid">
-<div class="card"><div class="number">01 / MANAGEMENT</div><h3>Easy Control Panel</h3><p>Start, stop, restart and manage your server from a simple dashboard.</p></div>
-<div class="card"><div class="number">02 / CUSTOMIZATION</div><h3>Plugin Manager</h3><p>Find plugins, upload your own files and manage your server extensions.</p></div>
-<div class="card"><div class="number">03 / WORLDS</div><h3>World Manager</h3><p>Upload, download and manage your Minecraft worlds.</p></div>
-<div class="card"><div class="number">04 / SOFTWARE</div><h3>Version Control</h3><p>Choose compatible Minecraft versions and server software.</p></div>
-<div class="card"><div class="number">05 / MONITORING</div><h3>Resource Monitor</h3><p>View RAM, CPU and disk usage in your control panel.</p></div>
-<div class="card"><div class="number">06 / SECURITY</div><h3>Backups</h3><p>Keep copies of important server files and world data.</p></div>
+
+<h2 class="section-title">Everything in one panel</h2>
+
+<p class="section-desc">
+Manage the important parts of your Minecraft server without
+jumping between different tools.
+</p>
+
+<div class="features">
+
+<div class="feature">
+<h3>Server Management</h3>
+<p>Manage your server dashboard, startup controls and server settings.</p>
 </div>
+
+<div class="feature">
+<h3>World Manager</h3>
+<p>Upload and manage Minecraft world files from your control panel.</p>
+</div>
+
+<div class="feature">
+<h3>Plugin Manager</h3>
+<p>Browse plugins, upload JAR files and manage installed plugins.</p>
+</div>
+
+<div class="feature">
+<h3>Software & Versions</h3>
+<p>Choose between Paper, Purpur, Spigot, Vanilla, Fabric and Forge.</p>
+</div>
+
+<div class="feature">
+<h3>Live Console</h3>
+<p>View server logs and send Minecraft server commands.</p>
+</div>
+
+<div class="feature">
+<h3>Resource Monitor</h3>
+<p>View RAM, CPU, storage and player usage in one place.</p>
+</div>
+
+</div>
+
 </section>
 
 <section class="section" id="plans">
-<h2>Hosting plans</h2>
-<p class="sub">Our planned free hosting options.</p>
-<div class="grid">
+
+<h2 class="section-title">Hosting Plans</h2>
+
+<p class="section-desc">
+Our planned hosting options. Actual hardware capacity and
+availability will be confirmed when infrastructure is ready.
+</p>
+
+<div class="plans">
+
 <div class="plan">
-<div class="number">STARTER</div>
-<h3>Free Server</h3>
-<div class="price">$0</div>
-<p>For small survival worlds and testing.</p>
-<ul><li>RAM: To be determined</li><li>Disk: To be determined</li><li>Server management panel</li></ul>
-<a class="btn" href="login.html">Get Started</a>
+<h3>Free Hosting</h3>
+<div class="price">Free</div>
+<p>
+No payment required.<br>
+Server resources: To be determined.<br>
+Storage: To be determined.<br>
+Availability: Not launched yet.
+</p>
+<a href="login.html">Get Started →</a>
 </div>
+
 <div class="plan">
-<div class="number">COMMUNITY</div>
-<h3>Free Plus</h3>
-<div class="price">$0</div>
-<p>For growing Minecraft communities.</p>
-<ul><li>RAM: To be determined</li><li>Disk: To be determined</li><li>World and plugin management</li></ul>
-<a class="btn" href="login.html">Get Started</a>
+<h3>Community Hosting</h3>
+<div class="price">Free</div>
+<p>
+Designed for community servers.<br>
+Server resources: To be determined.<br>
+Storage: To be determined.<br>
+Availability: Not launched yet.
+</p>
+<a href="login.html">Get Started →</a>
 </div>
-<div class="plan">
-<div class="number">ADVANCED</div>
-<h3>High Resources</h3>
-<div class="price">$0</div>
-<p>For larger Minecraft projects.</p>
-<ul><li>RAM: To be determined</li><li>Disk: To be determined</li><li>Advanced server controls</li></ul>
-<a class="btn" href="login.html">Get Started</a>
+
 </div>
-</div>
+
 </section>
 
-<section class="section" id="about">
-<div class="panel">
-<div><h2>Built for Minecraft communities.</h2><p class="sub">HeartHost aims to make server hosting simple for everyone.</p></div>
-<a class="btn" href="login.html">Get Started</a>
+<section class="section">
+
+<h2 class="section-title">Platform Status</h2>
+
+<div class="status-section">
+<div>
+<h3>HeartHost Platform</h3>
+<p>Check the current platform and server status.</p>
 </div>
+
+<a href="server.html" class="status-link">View Server Status →</a>
+</div>
+
+</section>
+
+<section class="about" id="about">
+
+<div class="section">
+<h2 class="section-title">About HeartHost</h2>
+
+<p class="section-desc">
+HeartHost is being built to make Minecraft server management
+simple and accessible. Our goal is to bring server controls,
+world management, plugin tools and resource monitoring
+together in one place.
+</p>
+</div>
+
 </section>
 
 <footer>
+
 <div>© 2026 HeartHost. All rights reserved.</div>
-<div>Minecraft Server Hosting</div>
+
+<div>
+<a href="server.html">Status</a>
+<a href="login.html">Login</a>
+<a href="dashboard.html">Panel</a>
+</div>
+
 </footer>
 
 </body>
