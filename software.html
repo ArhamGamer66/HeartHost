@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Software Manager | HeartHost</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d12;color:#eee;font-family:Arial,sans-serif}
+header{height:70px;background:#11141c;border-bottom:1px solid #292d38;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+.logo{font-size:23px;font-weight:bold}.logo span{color:#ed4054}
+header a{color:#aaa;text-decoration:none}
+main{max-width:1050px;margin:40px auto;padding:0 20px}
+h1{font-size:28px;margin-bottom:8px}
+.muted{color:#9296a3;font-size:14px;line-height:1.7}
+.panel{background:#141720;border:1px solid #292d38;border-radius:9px;padding:25px;margin-top:25px}
+label{display:block;color:#bbb;font-size:13px;margin:20px 0 9px}
+select{width:100%;padding:14px;background:#0b0d12;color:white;border:1px solid #343846;border-radius:5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}
+.software{border:1px solid #303440;background:#10141c;padding:18px;border-radius:7px;cursor:pointer}
+.software:hover,.software.selected{border-color:#ed4054;background:#21151c}
+.software h3{font-size:16px;margin-bottom:7px}
+.software p{font-size:12px;color:#9296a3}
+button{margin-top:23px;background:#e83d52;color:white;border:0;padding:13px 19px;border-radius:5px;font-weight:bold;cursor:pointer}
+.notice{background:#211b15;border:1px solid #57432c;color:#d6b58a;padding:15px;border-radius:6px;font-size:13px;line-height:1.6;margin-top:20px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Heart<span>Host</span></div>
+<a href="dashboard.html">← Dashboard</a>
+</header>
+
+<main>
+<h1>Software & Version</h1>
+<p class="muted">Choose the Minecraft server software and version you want to run.</p>
+
+<div class="panel">
+<h2>Server Software</h2>
+<p class="muted">Select a software type.</p>
+
+<div class="grid" id="softwareGrid">
+<div class="software selected" onclick="selectSoftware(this,'Paper')"><h3>Paper</h3><p>Optimized Minecraft server software.</p></div>
+<div class="software" onclick="selectSoftware(this,'Purpur')"><h3>Purpur</h3><p>Highly configurable Paper fork.</p></div>
+<div class="software" onclick="selectSoftware(this,'Spigot')"><h3>Spigot</h3><p>Plugin-compatible server software.</p></div>
+<div class="software" onclick="selectSoftware(this,'Vanilla')"><h3>Vanilla</h3><p>Official Minecraft server.</p></div>
+<div class="software" onclick="selectSoftware(this,'Fabric')"><h3>Fabric</h3><p>Lightweight modding platform.</p></div>
+<div class="software" onclick="selectSoftware(this,'Forge')"><h3>Forge</h3><p>Popular Minecraft modding platform.</p></div>
+</div>
+
+<label for="version">Minecraft Version</label>
+<select id="version">
+<option value="">Choose a version</option>
+<option>1.21.11</option>
+<option>1.21.10</option>
+<option>1.21.8</option>
+<option>1.21.4</option>
+<option>1.21.1</option>
+<option>1.20.6</option>
+<option>1.20.4</option>
+<option>1.20.1</option>
+<option>1.19.4</option>
+<option>1.18.2</option>
+<option>1.16.5</option>
+<option>1.12.2</option>
+</select>
+
+<div class="notice">
+<strong>Before changing software:</strong> Back up your world and plugins. Different software types may not support the same plugins or mods.
+</div>
+
+<button onclick="applySoftware()">Apply Software Selection</button>
+<p class="muted" id="result" style="margin-top:18px"></p>
+</div>
+</main>
+
+<script>
+let selected="Paper";
+
+function selectSoftware(element,name){
+document.querySelectorAll(".software").forEach(x=>x.classList.remove("selected"));
+element.classList.add("selected");
+selected=name;
+}
+
+function applySoftware(){
+const version=document.getElementById("version").value;
+if(!version){
+alert("Please select a Minecraft version.");
+return;
+}
+document.getElementById("result").textContent=
+"Selected: "+selected+" — Minecraft "+version+". This is a preview; the server is not connected yet.";
+}
+</script>
+</body>
+</html>
