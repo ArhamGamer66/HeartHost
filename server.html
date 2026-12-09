@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server Status | HeartHost</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d12;color:#eee;font-family:Arial,sans-serif}
+header{height:70px;background:#11141c;border-bottom:1px solid #292d38;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+.logo{font-size:24px;font-weight:bold}.logo span{color:#ed4054}
+header a{color:#aaa;text-decoration:none;font-size:14px}
+main{max-width:900px;margin:55px auto;padding:20px}
+h1{font-size:32px;margin-bottom:10px}
+.muted{color:#9296a3;font-size:14px;line-height:1.7}
+.status-card{background:#141720;border:1px solid #292d38;border-radius:10px;padding:28px;margin-top:30px}
+.status{display:flex;align-items:center;gap:10px;margin-bottom:22px;color:#d6b16f;font-size:14px}
+.dot{width:10px;height:10px;background:#d6b16f;border-radius:50%}
+.ip{background:#0b0d12;border:1px solid #303440;padding:17px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.ip strong{font-size:16px;overflow-wrap:anywhere}
+button{background:#e83d52;border:0;color:white;padding:11px 16px;border-radius:5px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
+.item{background:#141720;border:1px solid #292d38;padding:22px;border-radius:8px}
+.item p{color:#9296a3;font-size:13px}
+.item h2{font-size:23px;margin-top:12px}
+.note{color:#9296a3;font-size:12px;line-height:1.7;margin-top:20px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.ip{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Heart<span>Host</span></div>
+<a href="index.html">Back to Home</a>
+</header>
+
+<main>
+<h1>Server Status</h1>
+<p class="muted">Check your Minecraft server connection and information.</p>
+
+<div class="status-card">
+<div class="status"><span class="dot"></span> Waiting for server connection</div>
+<h2>My Minecraft Server</h2>
+<p class="muted">Your server information will appear here.</p>
+
+<div class="ip">
+<strong id="serverIP">Not assigned yet</strong>
+<button onclick="copyIP()">Copy IP</button>
+</div>
+
+<div class="grid">
+<div class="item">
+<p>Server Status</p>
+<h2>--</h2>
+</div>
+<div class="item">
+<p>Online Players</p>
+<h2>-- / --</h2>
+</div>
+<div class="item">
+<p>Minecraft Version</p>
+<h2>--</h2>
+</div>
+</div>
+
+<p class="note">Live status, player counts and server information require a real Minecraft server connection. These values are not live yet.</p>
+</div>
+</main>
+
+<script>
+function copyIP(){
+const ip=document.getElementById("serverIP").textContent;
+if(ip==="Not assigned yet"){
+alert("No server IP has been assigned yet.");
+return;
+}
+navigator.clipboard.writeText(ip)
+.then(()=>alert("Server IP copied!"))
+.catch(()=>alert("Could not copy the IP."));
+}
+</script>
+</body>
+</html>
