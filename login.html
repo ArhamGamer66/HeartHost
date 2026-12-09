@@ -2,234 +2,223 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Login | HeartHost</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HeartHost | Login</title>
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-    background:#0b0d12;
-    color:white;
-    font-family:Arial,sans-serif;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:20px;
-}
-.box{
-    width:100%;
-    max-width:420px;
-    background:#141720;
-    border:1px solid #292d38;
-    border-radius:10px;
-    padding:32px;
-}
-.logo{
-    font-size:27px;
-    font-weight:bold;
-    margin-bottom:10px;
-}
-.logo span{color:#ed4054}
-.subtitle{
-    color:#9296a3;
-    font-size:14px;
-    line-height:1.6;
-    margin-bottom:25px;
-}
-.tabs{
-    display:flex;
-    gap:10px;
-    margin-bottom:22px;
-}
-.tabs button{
-    flex:1;
-    padding:12px;
-    border:1px solid #343846;
-    background:#0b0d12;
-    color:#aaa;
-    border-radius:5px;
-    cursor:pointer;
-}
-.tabs button.active{
-    background:#e83d52;
-    color:white;
-    border-color:#e83d52;
-}
-label{
-    display:block;
-    color:#bbb;
-    font-size:13px;
-    margin:17px 0 8px;
-}
-input{
-    width:100%;
-    padding:14px;
-    background:#0b0d12;
-    border:1px solid #343846;
-    border-radius:5px;
-    color:white;
-    outline:none;
-}
-input:focus{border-color:#ed4054}
-.submit{
-    width:100%;
-    padding:14px;
-    margin-top:24px;
-    background:#e83d52;
-    color:white;
-    border:0;
-    border-radius:5px;
-    font-weight:bold;
-    cursor:pointer;
-}
-.submit:disabled{opacity:.6;cursor:wait}
-.message{
-    font-size:13px;
-    line-height:1.6;
-    margin-top:18px;
-    overflow-wrap:anywhere;
-}
-.back{
-    display:block;
-    text-align:center;
-    color:#aaa;
-    font-size:13px;
-    text-decoration:none;
-    margin-top:22px;
-}
-</style>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #101114;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .login-box {
+      width: 90%;
+      max-width: 400px;
+      padding: 35px;
+      background: #191a20;
+      border: 1px solid #30313a;
+      border-radius: 12px;
+    }
+
+    h1 { margin: 0 0 8px; }
+    h1 span { color: #e34b55; }
+    p { color: #aaa; }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin: 25px 0;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 6px;
+      padding: 12px;
+      font-weight: bold;
+    }
+
+    .tabs button {
+      flex: 1;
+      background: #292a32;
+      color: white;
+    }
+
+    .tabs button.active { background: #e34b55; }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0;
+      background: #101114;
+      border: 1px solid #383943;
+      border-radius: 6px;
+      color: white;
+    }
+
+    #submit {
+      width: 100%;
+      margin-top: 15px;
+      background: #e34b55;
+      color: white;
+    }
+
+    #submit:disabled { opacity: .6; }
+
+    #message {
+      font-size: 14px;
+      min-height: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    a { color: #e34b55; }
+  </style>
 </head>
 
 <body>
 
-<div class="box">
+  <div class="login-box">
+    <h1>Heart<span>Host</span></h1>
+    <p>Manage your Minecraft servers.</p>
 
-<div class="logo">Heart<span>Host</span></div>
+    <div class="tabs">
+      <button id="loginTab" class="active" type="button">
+        Login
+      </button>
 
-<p class="subtitle" id="subtitle">
-Sign in to manage your Minecraft servers.
-</p>
+      <button id="registerTab" type="button">
+        Register
+      </button>
+    </div>
 
-<div class="tabs">
-<button id="loginTab" class="active" type="button" onclick="showLogin()">Login</button>
-<button id="registerTab" type="button" onclick="showRegister()">Register</button>
-</div>
+    <form id="authForm">
+      <input
+        id="email"
+        type="email"
+        placeholder="Email address"
+        required
+      >
 
-<form id="authForm">
+      <input
+        id="password"
+        type="password"
+        placeholder="Password (minimum 6 characters)"
+        minlength="6"
+        required
+      >
 
-<label for="email">Email Address</label>
-<input id="email" type="email" placeholder="Enter your email" required autocomplete="email">
+      <button id="submit" type="submit">Login</button>
+    </form>
 
-<label for="password">Password</label>
-<input id="password" type="password" placeholder="Enter your password" required minlength="6" autocomplete="current-password">
+    <p id="message"></p>
+    <p><a href="index.html">Back to website</a></p>
+  </div>
 
-<button class="submit" id="submitButton" type="submit">Login</button>
+  <script type="module">
+    import { createClient } from
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-</form>
+    const SUPABASE_URL =
+      "https://cksjlpgjxnccwtsbtakg.supabase.co";
 
-<p class="message" id="message" aria-live="polite"></p>
+    // SUPABASE LEGACY ANON KEY
+    const SUPABASE_PUBLISHABLE_KEY =
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNrc2pscGdqeG5jY3d0c2J0YWtnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MjA0NzIsImV4cCI6MjExMjM5NjQ3Mn0.vM5FGPy4jdj7QfN7FZNVecz1bO8hSRN9a5fCS9oDoEQ";
 
-<a href="index.html" class="back">← Back to HeartHost</a>
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
 
-</div>
+    let mode = "login";
 
-<script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+    const loginTab = document.getElementById("loginTab");
+    const registerTab = document.getElementById("registerTab");
+    const submit = document.getElementById("submit");
+    const message = document.getElementById("message");
 
-const SUPABASE_URL = "https://cksjlpgjxnccwtsbtakg.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+    loginTab.onclick = () => {
+      mode = "login";
+      loginTab.classList.add("active");
+      registerTab.classList.remove("active");
+      submit.textContent = "Login";
+      message.textContent = "";
+    };
 
-const supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
+    registerTab.onclick = () => {
+      mode = "register";
+      registerTab.classList.add("active");
+      loginTab.classList.remove("active");
+      submit.textContent = "Create Account";
+      message.textContent = "";
+    };
 
-let mode = "login";
+    document.getElementById("authForm").onsubmit =
+      async (event) => {
+        event.preventDefault();
 
-const form = document.getElementById("authForm");
-const message = document.getElementById("message");
-const submitButton = document.getElementById("submitButton");
-const passwordInput = document.getElementById("password");
+        const email =
+          document.getElementById("email").value.trim();
 
-function showLogin(){
-    mode = "login";
-    document.getElementById("loginTab").classList.add("active");
-    document.getElementById("registerTab").classList.remove("active");
-    document.getElementById("subtitle").textContent = "Sign in to manage your Minecraft servers.";
-    submitButton.textContent = "Login";
-    passwordInput.autocomplete = "current-password";
-    message.textContent = "";
-}
+        const password =
+          document.getElementById("password").value;
 
-function showRegister(){
-    mode = "register";
-    document.getElementById("registerTab").classList.add("active");
-    document.getElementById("loginTab").classList.remove("active");
-    document.getElementById("subtitle").textContent = "Create your free HeartHost account.";
-    submitButton.textContent = "Create Account";
-    passwordInput.autocomplete = "new-password";
-    message.textContent = "";
-}
+        message.textContent = "Please wait...";
+        submit.disabled = true;
 
-window.showLogin = showLogin;
-window.showRegister = showRegister;
+        try {
+          let result;
 
-form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-    const password = passwordInput.value;
-
-    if(SUPABASE_PUBLISHABLE_KEY === "sb_publishable_2llPilBQR7x_sYoCwaBFXg_-mBxAGjz"){
-        message.textContent = "Please add your Supabase Publishable key first.";
-        return;
-    }
-
-    submitButton.disabled = true;
-    submitButton.textContent = "Please wait...";
-    message.textContent = "";
-
-    try{
-        if(mode === "register"){
-            const {data,error} = await supabase.auth.signUp({
-                email,
-                password,
-                options:{
-                    emailRedirectTo: window.location.origin + "/login.html"
-                }
+          if (mode === "register") {
+            result = await supabase.auth.signUp({
+              email,
+              password,
+              options: {
+                emailRedirectTo:
+                  "https://arhamgamer66.github.io/HeartHost/login.html"
+              }
             });
-
-            if(error) throw error;
-
-            if(data.session){
-                message.textContent = "Account created! Opening your dashboard...";
-                window.location.href = "dashboard.html";
-            }else{
-                message.textContent = "Account created! Check your email to confirm your account, then log in.";
-            }
-
-        }else{
-            const {error} = await supabase.auth.signInWithPassword({
-                email,
-                password
+          } else {
+            result = await supabase.auth.signInWithPassword({
+              email,
+              password
             });
+          }
 
-            if(error) throw error;
+          if (result.error) {
+            throw result.error;
+          }
 
-            message.textContent = "Login successful! Opening dashboard...";
+          if (mode === "register" && !result.data.session) {
+            message.textContent =
+              "Account created! Check your email to confirm your account.";
+          } else {
             window.location.href = "dashboard.html";
-        }
+          }
 
-    }catch(error){
-        message.textContent = error.message;
-    }finally{
-        submitButton.disabled = false;
-        submitButton.textContent = mode === "login" ? "Login" : "Create Account";
+        } catch (error) {
+          message.textContent = error.message;
+        } finally {
+          submit.disabled = false;
+        }
+      };
+
+    const { data, error } = await supabase.auth.getSession();
+
+    if (!error && data.session) {
+      window.location.href = "dashboard.html";
     }
-});
-</script>
+  </script>
 
 </body>
 </html>
+
