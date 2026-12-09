@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Console | HeartHost</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d12;color:#eee;font-family:Arial,sans-serif}
+header{height:70px;background:#11141c;border-bottom:1px solid #292d38;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+.logo{font-size:23px;font-weight:bold}.logo span{color:#ed4054}
+a{color:#aaa;text-decoration:none}
+main{max-width:1100px;margin:40px auto;padding:0 20px}
+h1{font-size:28px;margin-bottom:8px}
+.muted{color:#9296a3;font-size:14px}
+.panel{margin-top:25px;background:#141720;border:1px solid #292d38;border-radius:9px;padding:20px}
+.status{display:inline-flex;align-items:center;gap:8px;color:#e1b875;font-size:13px;margin-top:15px}
+.dot{width:8px;height:8px;border-radius:50%;background:#d5a34e}
+.console{background:#080a0e;border:1px solid #292d38;border-radius:6px;padding:18px;height:390px;overflow:auto;color:#b8c2c8;font-family:Consolas,monospace;font-size:13px;line-height:1.9;margin-top:18px}
+.green{color:#7fd49b}.red{color:#ed7884}.yellow{color:#e5c17b}
+.controls{display:flex;gap:10px;margin-top:15px}
+input{flex:1;min-width:0;background:#0b0d12;border:1px solid #343846;border-radius:5px;padding:13px;color:white}
+button{background:#e83d52;color:white;border:0;padding:12px 17px;border-radius:5px;cursor:pointer}
+.secondary{background:#292e3a}
+.note{margin-top:17px;color:#c7a978;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Heart<span>Host</span></div>
+<a href="dashboard.html">← Dashboard</a>
+</header>
+<main>
+<h1>Server Console</h1>
+<p class="muted">View server output and send commands.</p>
+<div class="status"><span class="dot"></span> Waiting for server connection</div>
+
+<div class="panel">
+<strong>Console Output</strong>
+<div class="console" id="console">
+<div class="yellow">[HeartHost] Console interface loaded.</div>
+<div>[HeartHost] Waiting for server connection...</div>
+<div>[HeartHost] Live logs will appear here when the backend is connected.</div>
+</div>
+<div class="controls">
+<input id="command" placeholder="Enter a server command..." autocomplete="off">
+<button onclick="sendCommand()">Send</button>
+<button class="secondary" onclick="clearConsole()">Clear</button>
+</div>
+<p class="note">This is currently a visual console preview. Commands are not sent to a Minecraft server until HeartHost is connected to real server infrastructure.</p>
+</div>
+</main>
+<script>
+function sendCommand(){
+const input=document.getElementById("command");
+const command=input.value.trim();
+if(!command)return;
+const output=document.getElementById("console");
+const line=document.createElement("div");
+line.textContent="[Preview] Command not sent: "+command;
+line.className="yellow";
+output.appendChild(line);
+output.scrollTop=output.scrollHeight;
+input.value="";
+}
+function clearConsole(){
+document.getElementById("console").innerHTML="<div>[HeartHost] Console cleared.</div>";
+}
+document.getElementById("command").addEventListener("keydown",function(e){
+if(e.key==="Enter")sendCommand();
+});
+</script>
+</body>
+</html>
