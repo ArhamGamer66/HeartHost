@@ -2,471 +2,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HeartHost - Minecraft Server Hosting</title>
-<meta name="description" content="HeartHost Minecraft server hosting platform. Manage servers, worlds, plugins and versions in one place.">
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    background:#0b0d12;
-    color:#f1f1f1;
-    font-family:Arial,sans-serif;
-}
-
-header{
-    height:75px;
-    background:#11141c;
-    border-bottom:1px solid #292d38;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:0 7%;
-    position:sticky;
-    top:0;
-    z-index:10;
-}
-
-.logo{
-    font-size:26px;
-    font-weight:bold;
-    color:white;
-    text-decoration:none;
-}
-
-.logo span{
-    color:#ed4054;
-}
-
-nav{
-    display:flex;
-    align-items:center;
-    gap:25px;
-}
-
-nav a{
-    color:#aaa;
-    text-decoration:none;
-    font-size:13px;
-}
-
-nav a:hover{
-    color:white;
-}
-
-nav .login{
-    color:white;
-    border:1px solid #454957;
-    padding:10px 17px;
-    border-radius:5px;
-}
-
-.hero{
-    max-width:1150px;
-    margin:auto;
-    padding:110px 25px 100px;
-}
-
-.tag{
-    color:#ed7180;
-    font-size:12px;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    margin-bottom:23px;
-}
-
-.hero h1{
-    font-size:55px;
-    line-height:1.12;
-    max-width:750px;
-    letter-spacing:-2px;
-}
-
-.hero h1 span{
-    color:#ed4054;
-}
-
-.hero p{
-    color:#a0a5b1;
-    max-width:580px;
-    line-height:1.8;
-    font-size:15px;
-    margin-top:22px;
-}
-
-.buttons{
-    display:flex;
-    gap:12px;
-    margin-top:32px;
-    flex-wrap:wrap;
-}
-
-.btn{
-    display:inline-block;
-    padding:14px 21px;
-    border-radius:5px;
-    text-decoration:none;
-    font-size:14px;
-    font-weight:bold;
-}
-
-.primary{
-    background:#e83d52;
-    color:white;
-}
-
-.primary:hover{
-    background:#c92e43;
-}
-
-.secondary{
-    border:1px solid #3a3f4c;
-    color:white;
-}
-
-.section{
-    max-width:1150px;
-    margin:auto;
-    padding:65px 25px;
-}
-
-.section-title{
-    font-size:28px;
-    margin-bottom:12px;
-}
-
-.section-desc{
-    color:#9296a3;
-    font-size:14px;
-    line-height:1.7;
-    max-width:650px;
-}
-
-.features{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:17px;
-    margin-top:30px;
-}
-
-.feature{
-    background:#141720;
-    border:1px solid #292d38;
-    padding:24px;
-    border-radius:8px;
-}
-
-.feature h3{
-    font-size:16px;
-    margin-bottom:12px;
-}
-
-.feature p{
-    color:#9296a3;
-    font-size:13px;
-    line-height:1.8;
-}
-
-.plans{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:18px;
-    margin-top:30px;
-}
-
-.plan{
-    background:#141720;
-    border:1px solid #292d38;
-    padding:27px;
-    border-radius:8px;
-}
-
-.plan h3{
-    font-size:19px;
-    margin-bottom:12px;
-}
-
-.plan .price{
-    font-size:29px;
-    font-weight:bold;
-    margin-bottom:12px;
-}
-
-.plan p{
-    color:#9296a3;
-    font-size:13px;
-    line-height:1.8;
-}
-
-.plan a{
-    display:inline-block;
-    margin-top:20px;
-    color:#ed7180;
-    text-decoration:none;
-    font-size:13px;
-}
-
-.status-section{
-    background:#141720;
-    border:1px solid #292d38;
-    border-radius:9px;
-    padding:28px;
-    margin-top:25px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
-    flex-wrap:wrap;
-}
-
-.status-section p{
-    color:#9296a3;
-    font-size:13px;
-    margin-top:8px;
-}
-
-.status-link{
-    color:white;
-    background:#242936;
-    padding:12px 17px;
-    border-radius:5px;
-    text-decoration:none;
-    font-size:13px;
-}
-
-.about{
-    background:#11141c;
-    border-top:1px solid #292d38;
-    border-bottom:1px solid #292d38;
-}
-
-footer{
-    padding:35px 7%;
-    display:flex;
-    justify-content:space-between;
-    gap:20px;
-    flex-wrap:wrap;
-    color:#777f90;
-    font-size:12px;
-}
-
-footer a{
-    color:#aaa;
-    text-decoration:none;
-    margin-left:15px;
-}
-
-@media(max-width:800px){
-    header{
-        height:auto;
-        padding:20px;
-        align-items:flex-start;
-        gap:20px;
-        flex-direction:column;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HeartHost | Login</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #101114;
+      color: #fff;
+      font-family: Arial, sans-serif;
     }
-
-    nav{
-        gap:15px;
-        flex-wrap:wrap;
+    .login-box {
+      width: 90%;
+      max-width: 400px;
+      padding: 35px;
+      background: #191a20;
+      border: 1px solid #30313a;
+      border-radius: 12px;
     }
-
-    .hero h1{
-        font-size:40px;
+    h1 { margin: 0 0 8px; }
+    h1 span { color: #e34b55; }
+    p { color: #aaa; }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin: 25px 0;
     }
-
-    .features{
-        grid-template-columns:repeat(2,1fr);
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 6px;
+      padding: 12px;
+      font-weight: bold;
     }
-}
-
-@media(max-width:550px){
-    .features,.plans{
-        grid-template-columns:1fr;
+    .tabs button {
+      flex: 1;
+      background: #292a32;
+      color: white;
     }
-
-    .hero h1{
-        font-size:34px;
+    .tabs button.active { background: #e34b55; }
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0;
+      background: #101114;
+      border: 1px solid #383943;
+      border-radius: 6px;
+      color: white;
     }
-}
-</style>
+    #submit {
+      width: 100%;
+      margin-top: 15px;
+      background: #e34b55;
+      color: white;
+    }
+    #submit:disabled { opacity: .6; }
+    #message {
+      font-size: 14px;
+      min-height: 20px;
+    }
+    a { color: #e34b55; }
+  </style>
 </head>
-
 <body>
 
-<header>
+<div class="login-box">
+  <h1>Heart<span>Host</span></h1>
+  <p>Manage your Minecraft servers.</p>
 
-<a href="index.html" class="logo">
-Heart<span>Host</span>
-</a>
+  <div class="tabs">
+    <button id="loginTab" class="active" type="button">Login</button>
+    <button id="registerTab" type="button">Register</button>
+  </div>
 
-<nav>
-<a href="index.html">Home</a>
-<a href="#features">Features</a>
-<a href="#plans">Plans</a>
-<a href="server.html">Server Status</a>
-<a href="#about">About</a>
-<a href="login.html" class="login">Login</a>
-</nav>
+  <form id="authForm">
+    <input id="email" type="email"
+      placeholder="Email address" required>
 
-</header>
+    <input id="password" type="password"
+      placeholder="Password (minimum 6 characters)"
+      minlength="6" required>
 
-<section class="hero">
+    <button id="submit" type="submit">Login</button>
+  </form>
 
-<div class="tag">Minecraft Server Management</div>
-
-<h1>
-Your server.<br>
-Your world.<br>
-<span>Your control.</span>
-</h1>
-
-<p>
-Welcome to HeartHost. A place to manage your Minecraft servers,
-worlds, plugins and software from one simple control panel.
-</p>
-
-<div class="buttons">
-<a href="login.html" class="btn primary">Get Started</a>
-<a href="server.html" class="btn secondary">Server Status</a>
+  <p id="message"></p>
+  <p><a href="index.html">Back to website</a></p>
 </div>
 
-</section>
+<script type="module">
+  import { createClient } from
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-<section class="section" id="features">
+  const SUPABASE_URL =
+    "https://cksjlpgjxnccwtsbtakg.supabase.co";
 
-<h2 class="section-title">Everything in one panel</h2>
+  // LINE 65: YOUR PUBLISHABLE API KEY
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2llPilBQR7x_sYoCwaBFXg_-mBxAGjz";
 
-<p class="section-desc">
-Manage the important parts of your Minecraft server without
-jumping between different tools.
-</p>
+  const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
 
-<div class="features">
+  let mode = "login";
 
-<div class="feature">
-<h3>Server Management</h3>
-<p>Manage your server dashboard, startup controls and server settings.</p>
-</div>
+  const loginTab = document.getElementById("loginTab");
+  const registerTab = document.getElementById("registerTab");
+  const submit = document.getElementById("submit");
+  const message = document.getElementById("message");
 
-<div class="feature">
-<h3>World Manager</h3>
-<p>Upload and manage Minecraft world files from your control panel.</p>
-</div>
+  loginTab.onclick = () => {
+    mode = "login";
+    loginTab.classList.add("active");
+    registerTab.classList.remove("active");
+    submit.textContent = "Login";
+    message.textContent = "";
+  };
 
-<div class="feature">
-<h3>Plugin Manager</h3>
-<p>Browse plugins, upload JAR files and manage installed plugins.</p>
-</div>
+  registerTab.onclick = () => {
+    mode = "register";
+    registerTab.classList.add("active");
+    loginTab.classList.remove("active");
+    submit.textContent = "Create Account";
+    message.textContent = "";
+  };
 
-<div class="feature">
-<h3>Software & Versions</h3>
-<p>Choose between Paper, Purpur, Spigot, Vanilla, Fabric and Forge.</p>
-</div>
+  document.getElementById("authForm").onsubmit =
+    async (event) => {
+      event.preventDefault();
 
-<div class="feature">
-<h3>Live Console</h3>
-<p>View server logs and send Minecraft server commands.</p>
-</div>
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
 
-<div class="feature">
-<h3>Resource Monitor</h3>
-<p>View RAM, CPU, storage and player usage in one place.</p>
-</div>
+      message.textContent = "Please wait...";
+      submit.disabled = true;
 
-</div>
+      try {
+        let result;
 
-</section>
+        if (mode === "register") {
+          result = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo:
+                window.location.origin +
+                "/HeartHost/login.html"
+            }
+          });
+        } else {
+          result = await supabase.auth.signInWithPassword({
+            email,
+            password
+          });
+        }
 
-<section class="section" id="plans">
+        if (result.error) throw result.error;
 
-<h2 class="section-title">Hosting Plans</h2>
+        if (mode === "register" && !result.data.session) {
+          message.textContent =
+            "Account created! Check your email to confirm it.";
+        } else {
+          window.location.href = "dashboard.html";
+        }
 
-<p class="section-desc">
-Our planned hosting options. Actual hardware capacity and
-availability will be confirmed when infrastructure is ready.
-</p>
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        submit.disabled = false;
+      }
+    };
 
-<div class="plans">
+  const { data } = await supabase.auth.getSession();
 
-<div class="plan">
-<h3>Free Hosting</h3>
-<div class="price">Free</div>
-<p>
-No payment required.<br>
-Server resources: To be determined.<br>
-Storage: To be determined.<br>
-Availability: Not launched yet.
-</p>
-<a href="login.html">Get Started →</a>
-</div>
-
-<div class="plan">
-<h3>Community Hosting</h3>
-<div class="price">Free</div>
-<p>
-Designed for community servers.<br>
-Server resources: To be determined.<br>
-Storage: To be determined.<br>
-Availability: Not launched yet.
-</p>
-<a href="login.html">Get Started →</a>
-</div>
-
-</div>
-
-</section>
-
-<section class="section">
-
-<h2 class="section-title">Platform Status</h2>
-
-<div class="status-section">
-<div>
-<h3>HeartHost Platform</h3>
-<p>Check the current platform and server status.</p>
-</div>
-
-<a href="server.html" class="status-link">View Server Status →</a>
-</div>
-
-</section>
-
-<section class="about" id="about">
-
-<div class="section">
-<h2 class="section-title">About HeartHost</h2>
-
-<p class="section-desc">
-HeartHost is being built to make Minecraft server management
-simple and accessible. Our goal is to bring server controls,
-world management, plugin tools and resource monitoring
-together in one place.
-</p>
-</div>
-
-</section>
-
-<footer>
-
-<div>© 2026 HeartHost. All rights reserved.</div>
-
-<div>
-<a href="server.html">Status</a>
-<a href="login.html">Login</a>
-<a href="dashboard.html">Panel</a>
-</div>
-
-</footer>
+  if (data.session) {
+    window.location.href = "dashboard.html";
+  }
+</script>
 
 </body>
 </html>
+
