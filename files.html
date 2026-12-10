@@ -3,82 +3,100 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>File Manager | HeartHost</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeartHost | File Manager</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0d12;color:#eee;font-family:Arial,sans-serif}
-header{height:70px;background:#11141c;border-bottom:1px solid #292d38;display:flex;align-items:center;justify-content:space-between;padding:0 5%}
-.logo{font-size:23px;font-weight:bold}.logo span{color:#ed4054}
-header a{color:#aaa;text-decoration:none;font-size:14px}
-main{max-width:1100px;margin:40px auto;padding:0 20px}
-h1{font-size:28px;margin-bottom:8px}
-.muted{color:#9296a3;font-size:14px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
-button,.upload{background:#e83d52;color:white;border:0;padding:11px 16px;border-radius:5px;cursor:pointer;font-weight:bold;font-size:13px}
-button.secondary{background:#292d38}
-.breadcrumb{background:#141720;border:1px solid #292d38;padding:15px;border-radius:7px;margin-bottom:15px;font-size:13px;color:#aaa}
-.table{background:#141720;border:1px solid #292d38;border-radius:8px;overflow:hidden}
-.item{display:grid;grid-template-columns:1fr 120px 150px;gap:10px;padding:17px 20px;border-bottom:1px solid #292d38;align-items:center;font-size:14px}
-.item:last-child{border:0}
-.item.head{background:#191e29;color:#9296a3;font-size:12px}
-.name{color:#eee}
-.size,.date{color:#9296a3}
-.empty{text-align:center;padding:50px 15px;color:#9296a3;font-size:14px}
-.uploadbox{border:1px dashed #505666;border-radius:9px;padding:28px;text-align:center;margin-top:22px;background:#12151d}
-.uploadbox h3{margin-bottom:10px}
-.uploadbox p{color:#9296a3;font-size:13px;margin-bottom:17px}
-#fileInput{display:none}
-footer{text-align:center;color:#777;font-size:12px;padding:35px}
-@media(max-width:600px){.item{grid-template-columns:1fr 65px;font-size:12px}.date{display:none}.item.head .date{display:none}}
+body{background:#0d1118;color:#f2f4f7;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#121923;border-right:1px solid #293545;padding:25px 17px;display:flex;flex-direction:column}
+.logo{font-size:25px;font-weight:bold;margin:0 0 35px 10px}
+.logo span{color:#ef5555}
+.nav-title{font-size:10px;color:#77869a;letter-spacing:1.5px;margin:20px 10px 10px}
+.sidebar a{display:block;padding:12px;color:#aeb9c8;text-decoration:none;border-radius:7px;font-size:13px;margin:2px 0}
+.sidebar a:hover,.sidebar a.active{background:#222d3b;color:white}
+.sidebar a.active{border-left:3px solid #ef5555}
+.main{flex:1;padding:35px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.topbar h1{font-size:26px}
+.muted{color:#91a0b2;font-size:13px}
+.panel{background:#151d28;border:1px solid #293545;border-radius:10px;padding:22px;margin-bottom:20px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.path{color:#aeb9c8;font-size:13px;background:#0d141e;border:1px solid #293545;padding:11px 14px;border-radius:7px}
+button{border:0;border-radius:7px;padding:11px 15px;background:#293545;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#3a4a60}
+.file{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 10px;border-bottom:1px solid #293545}
+.file:last-child{border-bottom:0}
+.file-name{font-size:14px}
+.file-info{color:#8190a3;font-size:12px;margin-top:5px}
+.empty{text-align:center;padding:40px 10px;color:#8190a3;font-size:13px}
+.note{font-size:12px;color:#8190a3;line-height:1.6;margin-top:15px}
+@media(max-width:650px){.layout{flex-direction:column}.sidebar{width:100%}.main{padding:22px 15px}.topbar{align-items:flex-start;flex-direction:column;gap:10px}}
 </style>
 </head>
+
 <body>
-<header>
-<div class="logo">Heart<span>Host</span></div>
-<a href="dashboard.html">← Back to Dashboard</a>
-</header>
+<div class="layout">
 
-<main>
-<h1>File Manager</h1>
-<p class="muted">Browse and manage your Minecraft server files.</p>
+<aside class="sidebar">
+    <div class="logo">Heart<span>Host</span></div>
 
-<div class="toolbar">
-<button onclick="chooseFiles()">↑ Upload Files</button>
-<button class="secondary" onclick="alert('Folder creation will work after server connection.')">+ New Folder</button>
-<button class="secondary" onclick="alert('Refresh will work after server connection.')">↻ Refresh</button>
-</div>
+    <div class="nav-title">MAIN MENU</div>
+    <a href="dashboard.html">Overview</a>
+    <a href="console.html">Console</a>
+    <a href="resources.html">Resources</a>
 
-<div class="breadcrumb">Home / Server Files</div>
+    <div class="nav-title">SERVER MANAGEMENT</div>
+    <a href="files.html" class="active">File Manager</a>
+    <a href="worlds.html">World Manager</a>
+    <a href="plugins.html">Plugin Manager</a>
+    <a href="software.html">Software & Version</a>
 
-<div class="table">
-<div class="item head"><span>NAME</span><span>SIZE</span><span class="date">LAST MODIFIED</span></div>
-<div class="empty" id="empty">
-No server files are connected yet.<br><br>
-Your folders and files will appear here when hosting is connected.
-</div>
-</div>
+    <div class="nav-title">ACCOUNT</div>
+    <a href="create.html">Create New Server</a>
+    <a href="index.html">Back to Website</a>
+</aside>
 
-<div class="uploadbox">
-<h3>Upload your files</h3>
-<p>Select plugins, worlds, configuration files or other server files from your computer.</p>
-<button onclick="chooseFiles()">Choose Files</button>
-<input type="file" id="fileInput" multiple onchange="showSelection(this)">
-<p id="selection" style="margin-top:15px"></p>
-</div>
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h1>File Manager</h1>
+            <p class="muted" style="margin-top:8px">Manage your Minecraft server files.</p>
+        </div>
+        <span class="muted">HeartHost Panel</span>
+    </div>
+
+    <section class="panel">
+
+        <div class="toolbar">
+            <div class="path">📁 /home/container</div>
+            <div>
+                <button onclick="showMessage()">New Folder</button>
+                <button onclick="showMessage()">Refresh</button>
+            </div>
+        </div>
+
+        <div class="empty">
+            <h3 style="margin-bottom:10px;color:#dce2eb">No server connected</h3>
+            Your server files will appear here after your Minecraft server is connected.
+        </div>
+
+        <p class="note">
+            File management will be enabled when the HeartHost server backend is connected.
+        </p>
+
+    </section>
+
 </main>
-
-<footer>HeartHost © 2026 — File Manager</footer>
+</div>
 
 <script>
-function chooseFiles(){
-document.getElementById("fileInput").click();
-}
-function showSelection(input){
-const files=Array.from(input.files);
-document.getElementById("selection").textContent=
-files.length ? files.map(f=>f.name).join(", ")+" — selected. Uploading is not connected yet." : "";
+function showMessage(){
+    alert("The HeartHost server backend is not connected yet.");
 }
 </script>
+
 </body>
 </html>
