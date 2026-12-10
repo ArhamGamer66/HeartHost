@@ -3,81 +3,146 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Server Status | HeartHost</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Servers | HeartHost</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0d12;color:#eee;font-family:Arial,sans-serif}
-header{height:70px;background:#11141c;border-bottom:1px solid #292d38;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
-.logo{font-size:24px;font-weight:bold}.logo span{color:#ed4054}
-header a{color:#aaa;text-decoration:none;font-size:14px}
-main{max-width:900px;margin:55px auto;padding:20px}
-h1{font-size:32px;margin-bottom:10px}
-.muted{color:#9296a3;font-size:14px;line-height:1.7}
-.status-card{background:#141720;border:1px solid #292d38;border-radius:10px;padding:28px;margin-top:30px}
-.status{display:flex;align-items:center;gap:10px;margin-bottom:22px;color:#d6b16f;font-size:14px}
-.dot{width:10px;height:10px;background:#d6b16f;border-radius:50%}
-.ip{background:#0b0d12;border:1px solid #303440;padding:17px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
-.ip strong{font-size:16px;overflow-wrap:anywhere}
-button{background:#e83d52;border:0;color:white;padding:11px 16px;border-radius:5px;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
-.item{background:#141720;border:1px solid #292d38;padding:22px;border-radius:8px}
-.item p{color:#9296a3;font-size:13px}
-.item h2{font-size:23px;margin-top:12px}
-.note{color:#9296a3;font-size:12px;line-height:1.7;margin-top:20px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.ip{align-items:flex-start;flex-direction:column}}
+*{box-sizing:border-box}
+body{margin:0;background:#090d15;color:#eef2fa;font-family:Arial,sans-serif}
+.sidebar{position:fixed;left:0;top:0;width:230px;height:100vh;background:#0d1420;border-right:1px solid #202a3a;padding:25px 16px}
+.brand{font-size:23px;font-weight:800;margin-bottom:35px}
+.brand span{color:#f04452}
+.nav a{display:block;color:#9ba9bd;text-decoration:none;padding:13px 14px;border-radius:8px;margin:5px 0;font-size:14px}
+.nav a:hover,.nav a.active{background:#241820;color:white}
+.nav a.active{border-left:3px solid #ef4554}
+.main{margin-left:230px;padding:38px;max-width:1200px}
+h1{margin:0 0 9px;font-size:29px}
+.subtitle{color:#8996aa;margin-bottom:30px;font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+button{background:#e94251;border:0;border-radius:7px;padding:12px 18px;color:white;font-weight:700;cursor:pointer}
+button:hover{background:#ff5665}
+.notice{background:#191923;border:1px solid #42313b;padding:13px 16px;border-radius:9px;color:#d5bdc3;font-size:13px;margin-bottom:24px;line-height:1.6}
+.card{background:#101925;border:1px solid #263347;border-radius:12px;padding:22px;margin-bottom:16px}
+.cardtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card h2{font-size:18px;margin:0 0 7px}
+.meta{color:#91a0b4;font-size:13px}
+.status{font-size:11px;color:#f2c66b;background:#332a18;padding:7px 11px;border-radius:20px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.stat{background:#0b131e;border:1px solid #243247;border-radius:8px;padding:14px}
+.stat small{display:block;color:#8796aa;font-size:11px;margin-bottom:7px}
+.stat strong{font-size:16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.secondary{background:#1b2738}
+.empty{background:#101925;border:1px dashed #344257;padding:45px 20px;text-align:center;border-radius:12px;color:#91a0b4}
+.footer{font-size:11px;color:#66758a;margin-top:30px}
+@media(max-width:750px){
+.sidebar{position:relative;width:100%;height:auto;padding:15px}
+.brand{margin-bottom:10px}
+.nav{display:flex;overflow:auto}
+.nav a{white-space:nowrap}
+.main{margin:0;padding:20px}
+.stats{grid-template-columns:1fr}
+.top{align-items:flex-start;flex-direction:column}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">Heart<span>Host</span></div>
-<a href="index.html">Back to Home</a>
-</header>
 
-<main>
-<h1>Server Status</h1>
-<p class="muted">Check your Minecraft server connection and information.</p>
+<aside class="sidebar">
+<div class="brand">Heart<span>Host</span></div>
+<nav class="nav">
+<a href="dashboard.html">Overview</a>
+<a class="active" href="server.html">My Servers</a>
+<a href="console.html">Console</a>
+<a href="resources.html">Resources</a>
+<a href="files.html">File Manager</a>
+<a href="worlds.html">World Manager</a>
+<a href="plugins.html">Plugin Manager</a>
+<a href="software.html">Software & Version</a>
+<a href="create.html">+ Create Server</a>
+<a href="index.html">Back to Website</a>
+</nav>
+</aside>
 
-<div class="status-card">
-<div class="status"><span class="dot"></span> Waiting for server connection</div>
-<h2>My Minecraft Server</h2>
-<p class="muted">Your server information will appear here.</p>
-
-<div class="ip">
-<strong id="serverIP">Not assigned yet</strong>
-<button onclick="copyIP()">Copy IP</button>
+<main class="main">
+<div class="top">
+<div>
+<h1>My Servers</h1>
+<p class="subtitle">Manage and view your Minecraft server configurations.</p>
 </div>
-
-<div class="grid">
-<div class="item">
-<p>Server Status</p>
-<h2>--</h2>
-</div>
-<div class="item">
-<p>Online Players</p>
-<h2>-- / --</h2>
-</div>
-<div class="item">
-<p>Minecraft Version</p>
-<h2>--</h2>
-</div>
+<button onclick="location.href='create.html'">+ Create Server</button>
 </div>
 
-<p class="note">Live status, player counts and server information require a real Minecraft server connection. These values are not live yet.</p>
+<div class="notice">
+<strong>Demo mode:</strong> These are saved server previews. Start, stop, console and resource controls are not connected to Minecraft hosting hardware yet.
 </div>
+
+<div id="serverList"></div>
+<p class="footer">HeartHost © 2026 · Server Management</p>
 </main>
 
 <script>
-function copyIP(){
-const ip=document.getElementById("serverIP").textContent;
-if(ip==="Not assigned yet"){
-alert("No server IP has been assigned yet.");
-return;
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
 }
-navigator.clipboard.writeText(ip)
-.then(()=>alert("Server IP copied!"))
-.catch(()=>alert("Could not copy the IP."));
+
+function loadServers(){
+ const list=document.getElementById("serverList");
+ let servers=[];
+
+ try{
+  servers=JSON.parse(localStorage.getItem("hearthost_demo_servers")||"[]");
+ }catch(error){
+  servers=[];
+ }
+
+ if(!servers.length){
+  list.innerHTML='<div class="empty"><h2>No servers yet</h2><p>Create your first server to see it here.</p><button onclick="location.href=\'create.html\'">Create Server</button></div>';
+  return;
+ }
+
+ list.innerHTML=servers.map((server,index)=>`
+  <section class="card">
+   <div class="cardtop">
+    <div>
+     <h2>${escapeHTML(server.name)}</h2>
+     <div class="meta">${escapeHTML(server.software)} · Minecraft ${escapeHTML(server.version)}</div>
+    </div>
+    <span class="status">Preview only</span>
+   </div>
+
+   <div class="stats">
+    <div class="stat"><small>MEMORY</small><strong>${Number(server.ram)||0} GB RAM</strong></div>
+    <div class="stat"><small>SOFTWARE</small><strong>${escapeHTML(server.software)}</strong></div>
+    <div class="stat"><small>STATUS</small><strong>Not connected</strong></div>
+   </div>
+
+   <div class="actions">
+    <button onclick="openDetails(${index})">Manage Server</button>
+    <button class="secondary" onclick="deleteServer(${index})">Delete Preview</button>
+   </div>
+  </section>
+ `).join("");
 }
+
+function openDetails(index){
+ let servers=JSON.parse(localStorage.getItem("hearthost_demo_servers")||"[]");
+ let server=servers[index];
+ if(server){
+  alert("Server: "+server.name+"\nSoftware: "+server.software+"\nVersion: "+server.version+"\nRAM: "+server.ram+" GB\n\nReal server controls will be connected later.");
+ }
+}
+
+function deleteServer(index){
+ if(!confirm("Delete this server preview?"))return;
+ let servers=JSON.parse(localStorage.getItem("hearthost_demo_servers")||"[]");
+ servers.splice(index,1);
+ localStorage.setItem("hearthost_demo_servers",JSON.stringify(servers));
+ loadServers();
+}
+
+loadServers();
 </script>
 </body>
 </html>
