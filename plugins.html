@@ -4,245 +4,236 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HeartHost | Plugin Installer</title>
-
+<title>Plugin Installer | HeartHost</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0d1118;color:#f2f4f7;font-family:Arial,sans-serif}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#121923;border-right:1px solid #293545;padding:25px 17px;display:flex;flex-direction:column;flex-shrink:0}
-.logo{font-size:25px;font-weight:bold;margin:0 0 35px 10px}
-.logo span{color:#ef5555}
-.nav-title{font-size:10px;color:#77869a;letter-spacing:1.5px;margin:20px 10px 10px}
-.sidebar a{display:block;padding:12px;color:#aeb9c8;text-decoration:none;border-radius:7px;font-size:13px;margin:2px 0}
-.sidebar a:hover,.sidebar a.active{background:#222d3b;color:white}
-.sidebar a.active{border-left:3px solid #ef5555}
-.main{flex:1;padding:35px;min-width:0}
-.topbar{margin-bottom:30px}
-h1{font-size:26px}
-.muted{color:#91a0b2;font-size:13px}
-.panel{background:#151d28;border:1px solid #293545;border-radius:10px;padding:22px;margin-bottom:20px}
-.search{width:100%;padding:14px;background:#0d141e;border:1px solid #344154;border-radius:7px;color:white;outline:none;margin-top:15px}
-.search:focus{border-color:#ef5555}
-.categories{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
-.category{padding:9px 14px;background:#202b39;color:#aeb9c8;border:1px solid #344154;border-radius:6px;cursor:pointer;font-size:12px}
-.category.active,.category:hover{background:#e94e4e;color:white;border-color:#e94e4e}
-.plugins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.plugin{background:#151d28;border:1px solid #293545;border-radius:10px;padding:19px;display:flex;flex-direction:column;gap:12px}
-.plugin-head{display:flex;align-items:center;gap:12px}
-.plugin-icon{width:43px;height:43px;border-radius:9px;background:#263448;display:grid;place-items:center;font-size:20px}
-.plugin h3{font-size:15px;margin-bottom:5px}
-.plugin p{font-size:12px;color:#91a0b2;line-height:1.5}
-.plugin-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
-.tag{font-size:10px;color:#9eacc0;background:#253142;padding:5px 8px;border-radius:5px}
-.install{background:#e94e4e;color:white;border:0;padding:9px 14px;border-radius:6px;font-size:12px;font-weight:bold;cursor:pointer}
-.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
-.tab{background:#202b39;border:1px solid #344154;color:#aeb9c8;padding:10px 14px;border-radius:6px;cursor:pointer;font-size:12px}
-.tab.active{background:#e94e4e;color:white;border-color:#e94e4e}
-.upload-area{border:1px dashed #455368;border-radius:9px;padding:30px;text-align:center}
-.upload-area p{color:#91a0b2;font-size:13px;margin:10px 0}
-.empty{text-align:center;color:#91a0b2;padding:30px;font-size:13px}
-.hidden{display:none!important}
-@media(max-width:850px){.plugins{grid-template-columns:1fr}}
-@media(max-width:650px){.layout{flex-direction:column}.sidebar{width:100%}.main{padding:22px 15px}}
+body{font-family:Arial,sans-serif;background:#101114;color:#f4f4f5;min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;width:230px;height:100vh;background:#17181d;border-right:1px solid #292a30;padding:25px 15px}
+.logo{font-size:23px;font-weight:bold;margin:0 10px 35px}
+.logo span{color:#ef4444}
+.nav a{display:block;padding:13px 14px;margin:5px 0;border-radius:8px;color:#aaa;text-decoration:none;font-size:14px}
+.nav a:hover,.nav a.active{background:#292a30;color:white}
+.main{margin-left:230px;padding:35px;max-width:1500px}
+h1{font-size:28px;margin-bottom:9px}
+.subtitle{color:#999;font-size:14px;margin-bottom:28px}
+.search-area{display:flex;gap:10px;margin-bottom:18px}
+input{flex:1;min-width:0;background:#191a20;border:1px solid #33343c;color:white;padding:15px;border-radius:9px;font-size:15px;outline:none}
+input:focus{border-color:#ef4444}
+button{border:0;border-radius:8px;padding:13px 20px;background:#ef4444;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#dc2626}
+button:disabled{opacity:.5;cursor:not-allowed}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.filter{background:#202127;color:#bbb;border:1px solid #34353c;padding:9px 15px}
+.filter.active{background:#ef4444;color:white;border-color:#ef4444}
+.status{color:#999;font-size:13px;margin:15px 0 20px;min-height:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.plugin{background:#191a20;border:1px solid #303139;border-radius:12px;padding:18px;display:flex;flex-direction:column;min-height:210px}
+.plugin-top{display:flex;gap:12px;align-items:center;margin-bottom:13px}
+.plugin img{width:48px;height:48px;object-fit:cover;border-radius:9px;background:#292a30}
+.plugin h3{font-size:16px;margin-bottom:5px}
+.author{font-size:12px;color:#888}
+.description{color:#aaa;font-size:13px;line-height:1.5;margin-bottom:15px;flex:1}
+.meta{font-size:12px;color:#888;margin-bottom:15px}
+.actions{display:flex;gap:8px}
+.actions a{display:inline-block;text-align:center;text-decoration:none;padding:10px 13px;border-radius:7px;font-size:12px;font-weight:bold}
+.view{background:#ef4444;color:white}
+.view:hover{background:#dc2626}
+.secondary{background:#292a30;color:#ddd}
+.empty{background:#191a20;border:1px solid #303139;border-radius:10px;padding:35px;text-align:center;color:#999;grid-column:1/-1}
+.note{margin-top:30px;padding:15px;background:#191a20;border:1px solid #303139;border-radius:9px;color:#999;font-size:13px;line-height:1.6}
+@media(max-width:750px){
+.sidebar{position:relative;width:100%;height:auto;padding:15px}
+.logo{margin:0 0 12px}
+.nav{display:flex;overflow-x:auto;gap:5px}
+.nav a{white-space:nowrap}
+.main{margin-left:0;padding:22px 15px}
+}
 </style>
 </head>
-
 <body>
-<div class="layout">
 
 <aside class="sidebar">
-<div class="logo">Heart<span>Host</span></div>
-<div class="nav-title">MAIN MENU</div>
-<a href="dashboard.html">Overview</a>
-<a href="console.html">Console</a>
-<a href="resources.html">Resources</a>
-<div class="nav-title">SERVER MANAGEMENT</div>
-<a href="files.html">File Manager</a>
-<a href="worlds.html">World Manager</a>
-<a href="plugins.html" class="active">Plugin Manager</a>
-<a href="software.html">Software & Version</a>
-<div class="nav-title">ACCOUNT</div>
-<a href="create.html">Create New Server</a>
-<a href="index.html">Back to Website</a>
+ <div class="logo">Heart<span>Host</span></div>
+ <nav class="nav">
+  <a href="dashboard.html">Overview</a>
+  <a href="console.html">Console</a>
+  <a href="resources.html">Resources</a>
+  <a href="files.html">File Manager</a>
+  <a href="worlds.html">World Manager</a>
+  <a class="active" href="plugins.html">Plugin Manager</a>
+  <a href="software.html">Software & Version</a>
+  <a href="create.html">Create New Server</a>
+  <a href="index.html">Back to Website</a>
+ </nav>
 </aside>
 
 <main class="main">
+ <h1>Plugin Installer</h1>
+ <p class="subtitle">Discover Minecraft plugins from the Modrinth catalogue.</p>
 
-<div class="topbar">
-<h1>Plugin Installer</h1>
-<p class="muted" style="margin-top:8px">Find and manage Minecraft plugins.</p>
-</div>
+ <div class="search-area">
+  <input id="search" type="search" placeholder="Search plugins... e.g. LuckPerms, EssentialsX">
+  <button id="searchBtn">Search</button>
+ </div>
 
-<section class="panel">
+ <div class="filters">
+  <button class="filter active" data-filter="all">All Plugins</button>
+  <button class="filter" data-filter="paper">Paper</button>
+  <button class="filter" data-filter="spigot">Spigot</button>
+  <button class="filter" data-filter="purpur">Purpur</button>
+ </div>
 
-<h3>Discover Plugins</h3>
+ <div class="status" id="status">Loading popular Minecraft plugins...</div>
+ <section class="grid" id="pluginGrid"></section>
 
-<input
-id="search"
-class="search"
-type="search"
-placeholder="Search plugins... (EssentialsX, LuckPerms, WorldEdit)"
-autocomplete="off"
->
-
-<div class="categories">
-<button class="category active" data-category="all">All Plugins</button>
-<button class="category" data-category="administration">Administration</button>
-<button class="category" data-category="permissions">Permissions</button>
-<button class="category" data-category="protection">Protection</button>
-<button class="category" data-category="economy">Economy</button>
-<button class="category" data-category="world">World Management</button>
-</div>
-
-<div class="plugins" id="pluginList">
-
-<article class="plugin" data-category="administration">
-<div class="plugin-head"><div class="plugin-icon">⚙️</div><div><h3>EssentialsX</h3><span class="tag">Administration</span></div></div>
-<p>Essential commands and useful server management features.</p>
-<div class="plugin-foot"><span class="muted">Paper / Spigot</span><button class="install" onclick="installPreview('EssentialsX')">Install</button></div>
-</article>
-
-<article class="plugin" data-category="permissions">
-<div class="plugin-head"><div class="plugin-icon">🔑</div><div><h3>LuckPerms</h3><span class="tag">Permissions</span></div></div>
-<p>Manage player groups, ranks and permissions.</p>
-<div class="plugin-foot"><span class="muted">Paper / Spigot</span><button class="install" onclick="installPreview('LuckPerms')">Install</button></div>
-</article>
-
-<article class="plugin" data-category="world">
-<div class="plugin-head"><div class="plugin-icon">🌍</div><div><h3>WorldEdit</h3><span class="tag">World Management</span></div></div>
-<p>Powerful tools for editing and building worlds.</p>
-<div class="plugin-foot"><span class="muted">Paper / Spigot</span><button class="install" onclick="installPreview('WorldEdit')">Install</button></div>
-</article>
-
-<article class="plugin" data-category="protection">
-<div class="plugin-head"><div class="plugin-icon">🛡️</div><div><h3>WorldGuard</h3><span class="tag">Protection</span></div></div>
-<p>Protect regions and control world interactions.</p>
-<div class="plugin-foot"><span class="muted">Paper / Spigot</span><button class="install" onclick="installPreview('WorldGuard')">Install</button></div>
-</article>
-
-<article class="plugin" data-category="economy">
-<div class="plugin-head"><div class="plugin-icon">💰</div><div><h3>Vault</h3><span class="tag">Economy</span></div></div>
-<p>Economy and permissions API for other plugins.</p>
-<div class="plugin-foot"><span class="muted">Paper / Spigot</span><button class="install" onclick="installPreview('Vault')">Install</button></div>
-</article>
-
-<article class="plugin" data-category="administration">
-<div class="plugin-head"><div class="plugin-icon">🧩</div><div><h3>PlaceholderAPI</h3><span class="tag">Administration</span></div></div>
-<p>Placeholders for scoreboards, chat and other plugins.</p>
-<div class="plugin-foot"><span class="muted">Paper / Spigot</span><button class="install" onclick="installPreview('PlaceholderAPI')">Install</button></div>
-</article>
-
-</div>
-
-<div id="noResults" class="empty hidden">
-<h3>No plugins found</h3>
-<p>Try another search or select a different category.</p>
-</div>
-
-<p class="muted" id="resultCount" style="margin-top:17px"></p>
-
-</section>
-
-<section class="panel">
-<div class="tabs">
-<button class="tab active" onclick="showTab('upload',this)">Upload Plugin</button>
-<button class="tab" onclick="showTab('installed',this)">Installed Plugins</button>
-</div>
-
-<div id="upload">
-<div class="upload-area">
-<h3>Upload a plugin</h3>
-<p>Select a plugin JAR file from your computer.</p>
-<input type="file" id="pluginFile" accept=".jar">
-<p id="fileName">No file selected</p>
-</div>
-</div>
-
-<div id="installed" class="hidden">
-<div class="empty">Your installed plugins will appear here after connecting a server.</div>
-</div>
-</section>
-
-<p class="muted">Real plugin installation requires the HeartHost server backend.</p>
-
+ <div class="note">
+  <strong>Plugin installation:</strong> Search results come from Modrinth. Opening a plugin takes you to its project page. Automatic installation into your Minecraft server will be connected when HeartHost's server backend is ready.
+ </div>
 </main>
-</div>
 
 <script>
 const searchInput = document.getElementById("search");
-const pluginCards = Array.from(document.querySelectorAll(".plugin"));
-const categoryButtons = Array.from(document.querySelectorAll(".category"));
-const noResults = document.getElementById("noResults");
-const resultCount = document.getElementById("resultCount");
+const searchBtn = document.getElementById("searchBtn");
+const grid = document.getElementById("pluginGrid");
+const statusText = document.getElementById("status");
+const filters = document.querySelectorAll(".filter");
 
-let activeCategory = "all";
+let activeFilter = "all";
+let currentPlugins = [];
+let searchTimer;
 
-function filterPlugins() {
-    const searchText = searchInput.value.trim().toLowerCase();
-    let visibleCount = 0;
-
-    pluginCards.forEach(card => {
-        const pluginName = card.querySelector("h3").textContent.toLowerCase();
-        const pluginDescription = card.querySelector("p").textContent.toLowerCase();
-        const pluginCategory = card.dataset.category;
-
-        const matchesSearch =
-            pluginName.includes(searchText) ||
-            pluginDescription.includes(searchText);
-
-        const matchesCategory =
-            activeCategory === "all" ||
-            pluginCategory === activeCategory;
-
-        const show = matchesSearch && matchesCategory;
-
-        card.classList.toggle("hidden", !show);
-
-        if (show) visibleCount++;
-    });
-
-    noResults.classList.toggle("hidden", visibleCount !== 0);
-
-    resultCount.textContent =
-        visibleCount + (visibleCount === 1 ? " plugin found" : " plugins found");
+function safeText(value) {
+ return String(value || "");
 }
 
-searchInput.addEventListener("input", filterPlugins);
+function renderPlugins(plugins) {
+ currentPlugins = plugins;
+ const filtered = plugins.filter(plugin => {
+  if (activeFilter === "all") return true;
+  const categories = (plugin.categories || []).map(x => x.toLowerCase());
+  return categories.includes(activeFilter);
+ });
 
-categoryButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        categoryButtons.forEach(item => item.classList.remove("active"));
+ grid.innerHTML = "";
 
-        button.classList.add("active");
-        activeCategory = button.dataset.category;
+ if (!filtered.length) {
+  grid.innerHTML = '<div class="empty">No plugins found. Try another search.</div>';
+  return;
+ }
 
-        filterPlugins();
-    });
+ filtered.forEach(plugin => {
+  const card = document.createElement("article");
+  card.className = "plugin";
+
+  const top = document.createElement("div");
+  top.className = "plugin-top";
+
+  const icon = document.createElement("img");
+  icon.alt = "";
+  icon.src = plugin.icon_url || "";
+  icon.onerror = () => { icon.style.visibility = "hidden"; };
+
+  const info = document.createElement("div");
+  const name = document.createElement("h3");
+  name.textContent = safeText(plugin.title);
+  const author = document.createElement("div");
+  author.className = "author";
+  author.textContent = "By " + safeText(plugin.author);
+  info.append(name, author);
+  top.append(icon, info);
+
+  const description = document.createElement("p");
+  description.className = "description";
+  description.textContent = safeText(plugin.description);
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent =
+   Number(plugin.downloads || 0).toLocaleString() + " downloads";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+
+  const view = document.createElement("a");
+  view.className = "view";
+  view.textContent = "View Plugin";
+  view.href = "https://modrinth.com/plugin/" + encodeURIComponent(plugin.slug);
+  view.target = "_blank";
+  view.rel = "noopener noreferrer";
+
+  actions.append(view);
+  card.append(top, description, meta, actions);
+  grid.append(card);
+ });
+}
+
+async function searchPlugins(query) {
+ const search = query.trim() || "minecraft";
+
+ statusText.textContent = "Searching Modrinth...";
+ grid.innerHTML = '<div class="empty">Finding plugins...</div>';
+ searchBtn.disabled = true;
+
+ try {
+  const params = new URLSearchParams({
+   query: search,
+   limit: "30",
+   index: "relevance",
+   facets: JSON.stringify([["project_type:plugin"]])
+  });
+
+  const response = await fetch(
+   "https://api.modrinth.com/v2/search?" + params.toString()
+  );
+
+  if (!response.ok) {
+   throw new Error("Modrinth returned an error: " + response.status);
+  }
+
+  const data = await response.json();
+  const results = data.hits || [];
+
+  renderPlugins(results);
+  statusText.textContent =
+   results.length + " real plugin results found for \"" + search + "\".";
+
+ } catch (error) {
+  console.error(error);
+  grid.innerHTML =
+   '<div class="empty">Could not load plugins. Check your internet connection and try again.</div>';
+  statusText.textContent = "Plugin search is temporarily unavailable.";
+ } finally {
+  searchBtn.disabled = false;
+ }
+}
+
+searchBtn.addEventListener("click", () => {
+ searchPlugins(searchInput.value);
 });
 
-function installPreview(name) {
-    alert(name + " selected. Real installation requires the HeartHost server backend.");
-}
-
-function showTab(tab, button) {
-    document.querySelectorAll(".tab").forEach(item => item.classList.remove("active"));
-
-    button.classList.add("active");
-
-    document.getElementById("upload").classList.toggle("hidden", tab !== "upload");
-    document.getElementById("installed").classList.toggle("hidden", tab !== "installed");
-}
-
-document.getElementById("pluginFile").addEventListener("change", event => {
-    const file = event.target.files[0];
-
-    document.getElementById("fileName").textContent =
-        file ? file.name + " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)" : "No file selected";
+searchInput.addEventListener("keydown", event => {
+ if (event.key === "Enter") {
+  searchPlugins(searchInput.value);
+ }
 });
 
-filterPlugins();
+searchInput.addEventListener("input", () => {
+ clearTimeout(searchTimer);
+ searchTimer = setTimeout(() => {
+  searchPlugins(searchInput.value);
+ }, 500);
+});
+
+filters.forEach(button => {
+ button.addEventListener("click", () => {
+  filters.forEach(item => item.classList.remove("active"));
+  button.classList.add("active");
+  activeFilter = button.dataset.filter;
+  renderPlugins(currentPlugins);
+ });
+});
+
+searchPlugins("minecraft");
 </script>
-
 </body>
 </html>
