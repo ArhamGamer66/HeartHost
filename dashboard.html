@@ -4,70 +4,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard | HeartHost</title>
+<title>HeartHost | Dashboard</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
-    background:#0b0d12;
-    color:#eee;
+    background:#0d1118;
+    color:#f2f4f7;
     font-family:Arial,sans-serif;
 }
 
-.layout{
-    display:flex;
-    min-height:100vh;
-}
+.layout{display:flex;min-height:100vh}
 
 .sidebar{
     width:245px;
-    background:#11141c;
-    border-right:1px solid #292d38;
-    padding:25px 16px;
+    background:#121923;
+    border-right:1px solid #293545;
+    padding:25px 17px;
+    display:flex;
+    flex-direction:column;
     flex-shrink:0;
 }
 
 .logo{
     font-size:25px;
     font-weight:bold;
-    margin:0 10px 35px;
+    margin:0 0 35px 10px;
 }
 
-.logo span{
-    color:#ed4054;
+.logo span{color:#ef5555}
+
+.nav-title{
+    color:#77869a;
+    font-size:10px;
+    letter-spacing:1.5px;
+    margin:20px 10px 10px;
 }
 
-.section-title{
-    color:#777f90;
-    font-size:11px;
-    text-transform:uppercase;
-    letter-spacing:1px;
-    margin:25px 10px 12px;
-}
-
-.sidebar a{
+.sidebar a,.sidebar button{
     display:block;
-    color:#aeb3c0;
+    color:#aeb9c8;
     text-decoration:none;
-    padding:12px 13px;
-    border-radius:6px;
-    font-size:14px;
-    margin-bottom:5px;
+    padding:12px;
+    border-radius:7px;
+    margin:2px 0;
+    font-size:13px;
+    background:transparent;
+    border:0;
+    text-align:left;
+    cursor:pointer;
 }
 
-.sidebar a:hover,
-.sidebar a.active{
-    background:#25202a;
-    color:#fff;
+.sidebar a:hover,.sidebar a.active,.sidebar button:hover{
+    background:#222d3b;
+    color:white;
 }
 
 .sidebar a.active{
-    border-left:3px solid #ed4054;
+    border-left:3px solid #ef5555;
+}
+
+.sidebar .logout{
+    margin-top:auto;
+    border:1px solid #344154;
 }
 
 .main{
@@ -84,153 +84,153 @@ body{
     margin-bottom:35px;
 }
 
-.topbar p{
-    color:#9296a3;
-    font-size:13px;
-    margin-top:7px;
-}
+.topbar h1{font-size:26px}
 
-.account{
-    color:#aaa;
+.user{
+    color:#aeb9c8;
     font-size:13px;
 }
 
-h1{
-    font-size:27px;
+.welcome{margin-bottom:28px}
+
+.welcome h2{
+    font-size:24px;
+    margin-bottom:9px;
 }
 
-.create-btn{
-    display:inline-block;
-    background:#e83d52;
-    color:white;
-    padding:13px 19px;
-    border-radius:6px;
-    text-decoration:none;
-    font-weight:bold;
-    font-size:14px;
-    margin-bottom:25px;
+.muted{
+    color:#91a0b2;
+    font-size:13px;
 }
 
-.create-btn:hover{
-    background:#c92e43;
+.server-box,.stat,.tool{
+    background:#151d28;
+    border:1px solid #293545;
+    border-radius:10px;
 }
 
-.server-box{
-    background:#141720;
-    border:1px solid #292d38;
-    border-radius:9px;
-    padding:25px;
-    margin-bottom:22px;
-}
+.server-box{padding:24px;margin-bottom:27px}
 
-.server-header{
+.server-head{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    flex-wrap:wrap;
     gap:15px;
 }
 
-.server-header h2{
-    font-size:19px;
-}
-
-.server-ip{
-    color:#9296a3;
-    font-size:13px;
-    margin-top:9px;
+.server-head h3{
+    font-size:18px;
+    margin-bottom:8px;
 }
 
 .status{
-    color:#d6b16f;
-    font-size:13px;
-}
-
-.status-dot{
-    display:inline-block;
-    width:8px;
-    height:8px;
-    background:#d6b16f;
-    border-radius:50%;
-    margin-right:7px;
+    background:#3b3020;
+    color:#f3c66c;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:11px;
 }
 
 .actions{
     display:flex;
-    gap:10px;
     flex-wrap:wrap;
-    margin-top:24px;
+    gap:10px;
+    margin-top:23px;
 }
 
-button{
+button,.create-btn{
     border:0;
-    padding:11px 18px;
-    border-radius:5px;
-    color:white;
+    border-radius:7px;
+    padding:11px 17px;
+    font-size:13px;
     font-weight:bold;
     cursor:pointer;
 }
 
-.start{background:#238c5b}
-.restart{background:#b27b32}
-.stop{background:#bd3949}
+button:hover,.create-btn:hover{opacity:.82}
+
+.start{background:#238b58;color:white}
+.stop{background:#b83e43;color:white}
+.restart{background:#344154;color:white}
+
+.create-btn{
+    background:#e94e4e;
+    color:white;
+    text-decoration:none;
+}
+
+.section-title{
+    font-size:18px;
+    margin-bottom:15px;
+}
 
 .stats{
     display:grid;
     grid-template-columns:repeat(4,1fr);
-    gap:15px;
-    margin-bottom:25px;
+    gap:14px;
+    margin-bottom:30px;
 }
 
-.stat-card{
-    background:#141720;
-    border:1px solid #292d38;
-    border-radius:8px;
-    padding:20px;
-}
+.stat{padding:20px}
 
-.stat-card p{
-    color:#9296a3;
-    font-size:13px;
-}
-
-.stat-card h3{
-    font-size:25px;
-    margin-top:14px;
-}
-
-.stat-card small{
-    color:#777f90;
+.stat p{
+    color:#91a0b2;
     font-size:12px;
 }
 
-.bottom-note{
-    color:#777f90;
+.stat h2{
+    font-size:25px;
+    margin-top:13px;
+}
+
+.tools{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.tool{
+    display:block;
+    padding:20px;
+    color:white;
+    text-decoration:none;
+    transition:.2s;
+}
+
+.tool:hover{
+    border-color:#e94e4e;
+    transform:translateY(-2px);
+}
+
+.tool h3{
+    font-size:15px;
+    margin-bottom:9px;
+}
+
+.tool p{
+    color:#91a0b2;
     font-size:12px;
     line-height:1.6;
-    margin-top:18px;
 }
 
-@media(max-width:900px){
-    .sidebar{width:200px}
+.footer{
+    text-align:center;
+    color:#68778a;
+    font-size:12px;
+    margin-top:35px;
+}
+
+@media(max-width:950px){
     .stats{grid-template-columns:repeat(2,1fr)}
-    .main{padding:25px}
+    .tools{grid-template-columns:repeat(2,1fr)}
 }
 
-@media(max-width:600px){
-    .layout{display:block}
-    .sidebar{
-        width:100%;
-        border-right:0;
-        border-bottom:1px solid #292d38;
-    }
-    .sidebar a{
-        display:inline-block;
-        margin-right:4px;
-    }
-    .main{padding:20px}
-    .topbar{align-items:flex-start}
-    .stats{grid-template-columns:1fr 1fr}
+@media(max-width:650px){
+    .layout{flex-direction:column}
+    .sidebar{width:100%}
+    .main{padding:22px 15px}
+    .tools{grid-template-columns:1fr}
+    .topbar{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
@@ -241,115 +241,171 @@ button{
 
 <aside class="sidebar">
 
-<div class="logo">Heart<span>Host</span></div>
+    <div class="logo">Heart<span>Host</span></div>
 
-<div class="section-title">Main Menu</div>
+    <div class="nav-title">MAIN MENU</div>
+    <a href="dashboard.html" class="active">Overview</a>
+    <a href="console.html">Console</a>
+    <a href="resources.html">Resources</a>
 
-<a href="dashboard.html" class="active">Overview</a>
-<a href="console.html">Console</a>
-<a href="resources.html">Resources</a>
+    <div class="nav-title">SERVER MANAGEMENT</div>
+    <a href="files.html">File Manager</a>
+    <a href="worlds.html">World Manager</a>
+    <a href="plugins.html">Plugin Manager</a>
+    <a href="software.html">Software & Version</a>
 
-<div class="section-title">Server Management</div>
+    <div class="nav-title">ACCOUNT</div>
+    <a href="create.html">Create New Server</a>
+    <a href="index.html">Back to Website</a>
 
-<a href="files.html">File Manager</a>
-<a href="worlds.html">World Manager</a>
-<a href="plugins.html">Plugin Manager</a>
-<a href="software.html">Software & Version</a>
-
-<div class="section-title">Account</div>
-
-<a href="index.html">Back to Website</a>
-<a href="login.html">Logout</a>
+    <button class="logout" id="logoutBtn">Log Out</button>
 
 </aside>
 
 <main class="main">
 
-<div class="topbar">
-<div>
-<h1>Dashboard</h1>
-<p>Manage your Minecraft servers from one place.</p>
-</div>
-<div class="account">HeartHost Account</div>
-</div>
+    <div class="topbar">
+        <h1>Dashboard</h1>
+        <div class="user" id="userEmail">Checking account...</div>
+    </div>
 
-<a href="create.html" class="create-btn">
-+ Create New Server
-</a>
+    <div class="welcome">
+        <h2>Welcome to HeartHost</h2>
+        <p class="muted">Your Minecraft server control center.</p>
+    </div>
 
-<div class="server-box">
+    <section class="server-box">
 
-<div class="server-header">
-<div>
-<h2>My Minecraft Server</h2>
-<p class="server-ip">Server address: Not assigned</p>
-</div>
+        <div class="server-head">
+            <div>
+                <h3>My Minecraft Server</h3>
+                <p class="muted">Your server control panel</p>
+            </div>
 
-<div class="status">
-<span class="status-dot"></span>
-Waiting for connection
-</div>
-</div>
+            <span class="status">Not Connected</span>
+        </div>
 
-<div class="actions">
-<button class="start" onclick="serverAction('Start')">Start</button>
-<button class="restart" onclick="serverAction('Restart')">Restart</button>
-<button class="stop" onclick="serverAction('Stop')">Stop</button>
-</div>
+        <div class="actions">
+            <button class="start" onclick="notConnected()">Start</button>
+            <button class="stop" onclick="notConnected()">Stop</button>
+            <button class="restart" onclick="notConnected()">Restart</button>
+            <a href="create.html" class="create-btn">+ Create Server</a>
+        </div>
 
-<p class="bottom-note">
-Server controls are preview buttons. Connect HeartHost to server hardware to control a real Minecraft server.
-</p>
+    </section>
 
-</div>
+    <h2 class="section-title">Server Resources</h2>
 
-<div class="stats">
+    <section class="stats">
 
-<div class="stat-card">
-<p>RAM Usage</p>
-<h3>-- GB</h3>
-<small>Waiting for hardware</small>
-</div>
+        <div class="stat">
+            <p>RAM Usage</p>
+            <h2>--</h2>
+        </div>
 
-<div class="stat-card">
-<p>CPU Usage</p>
-<h3>-- %</h3>
-<small>Waiting for hardware</small>
-</div>
+        <div class="stat">
+            <p>CPU Usage</p>
+            <h2>--</h2>
+        </div>
 
-<div class="stat-card">
-<p>Disk Storage</p>
-<h3>-- GB</h3>
-<small>Waiting for hardware</small>
-</div>
+        <div class="stat">
+            <p>Disk Usage</p>
+            <h2>--</h2>
+        </div>
 
-<div class="stat-card">
-<p>Online Players</p>
-<h3>-- / --</h3>
-<small>Waiting for server</small>
-</div>
+        <div class="stat">
+            <p>Players Online</p>
+            <h2>--</h2>
+        </div>
 
-</div>
+    </section>
 
-<div class="server-box">
-<h2>Server Management</h2>
-<p class="bottom-note">
-Use the sidebar to manage files, upload worlds, install plugins,
-change software and versions, and monitor server resources.
-</p>
-</div>
+    <h2 class="section-title">Server Management</h2>
+
+    <section class="tools">
+
+        <a class="tool" href="console.html">
+            <h3>Console</h3>
+            <p>View server logs and send commands.</p>
+        </a>
+
+        <a class="tool" href="files.html">
+            <h3>File Manager</h3>
+            <p>Manage server files and folders.</p>
+        </a>
+
+        <a class="tool" href="worlds.html">
+            <h3>World Manager</h3>
+            <p>Upload and manage Minecraft worlds.</p>
+        </a>
+
+        <a class="tool" href="plugins.html">
+            <h3>Plugin Manager</h3>
+            <p>Discover, upload and manage plugins.</p>
+        </a>
+
+        <a class="tool" href="software.html">
+            <h3>Software & Version</h3>
+            <p>Choose Minecraft software and versions.</p>
+        </a>
+
+        <a class="tool" href="resources.html">
+            <h3>Resource Monitor</h3>
+            <p>Monitor RAM, CPU, disk and players.</p>
+        </a>
+
+    </section>
+
+    <div class="footer">
+        HeartHost © 2026. All rights reserved.
+    </div>
 
 </main>
 </div>
 
+<script type="module">
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL =
+"https://cksjlpgjxnccwtsbtakg.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_2llPilBQR7x_sYoCwaBFXg_-mBxAGjz";
+
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const { data, error } =
+await supabase.auth.getSession();
+
+if (error || !data.session) {
+    window.location.replace("login.html");
+} else {
+    document.getElementById("userEmail").textContent =
+        data.session.user.email || "HeartHost User";
+}
+
+document.getElementById("logoutBtn").addEventListener(
+    "click",
+    async () => {
+        await supabase.auth.signOut();
+        window.location.replace("login.html");
+    }
+);
+</script>
+
 <script>
-function serverAction(action){
+function notConnected(){
     alert(
-        action + " is not connected yet. " +
-        "HeartHost needs a backend and server hardware."
+        "Your Minecraft server is not connected yet. " +
+        "We will connect the HeartHost server system later."
     );
 }
 </script>
 
 </body>
 </html>
+
