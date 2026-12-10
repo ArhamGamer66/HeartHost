@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backup Manager | HeartHost</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d15;color:#eef2fa;font-family:Arial,sans-serif}
+.sidebar{position:fixed;left:0;top:0;width:230px;height:100vh;background:#0d1420;border-right:1px solid #202a3a;padding:25px 16px}
+.brand{font-size:23px;font-weight:800;margin-bottom:35px}
+.brand span{color:#f04452}
+.nav a{display:block;color:#9ba9bd;text-decoration:none;padding:13px 14px;border-radius:8px;margin:5px 0;font-size:14px}
+.nav a:hover,.nav a.active{background:#241820;color:white}
+.nav a.active{border-left:3px solid #ef4554}
+.main{margin-left:230px;padding:35px;max-width:1250px}
+h1{font-size:29px;margin:0 0 9px}
+.subtitle{color:#8996aa;font-size:14px;margin-bottom:25px}
+.notice{background:#191923;border:1px solid #42313b;border-radius:9px;padding:14px;color:#d5bdc3;font-size:13px;line-height:1.6;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
+.stat,.panel{background:#101925;border:1px solid #263347;border-radius:11px;padding:20px}
+.stat small{color:#8997aa;font-size:11px}
+.stat strong{display:block;font-size:22px;margin-top:10px}
+.panel{margin-bottom:20px}
+.panel h2{font-size:17px;margin:0 0 18px}
+button{background:#e94251;border:0;border-radius:7px;padding:11px 16px;color:white;font-weight:700;cursor:pointer}
+button:hover{background:#ff5665}
+.secondary{background:#253247}
+.danger{background:#632832}
+.upload{border:2px dashed #35445b;border-radius:10px;text-align:center;padding:32px 15px;background:#0b131e}
+.upload p{color:#8997aa;font-size:12px}
+input[type=file]{display:none}
+input[type=text]{background:#0b131e;border:1px solid #29374a;padding:12px;color:white;border-radius:7px;width:100%;margin-bottom:12px}
+.backup{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px 0;border-bottom:1px solid #263347}
+.backup:last-child{border:0}
+.backup h3{font-size:14px;margin:0 0 6px}
+.backup p{font-size:11px;color:#8997aa;margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.bar{height:9px;background:#29374a;border-radius:20px;overflow:hidden;margin:14px 0}
+.bar div{height:100%;width:0;background:#e94251}
+.empty{text-align:center;color:#8997aa;padding:25px;font-size:13px}
+.footer{font-size:11px;color:#66758a;margin-top:25px}
+@media(max-width:750px){
+.sidebar{position:relative;width:100%;height:auto;padding:15px}
+.brand{margin-bottom:10px}
+.nav{display:flex;overflow:auto}
+.nav a{white-space:nowrap}
+.main{margin:0;padding:20px}
+.grid{grid-template-columns:1fr}
+.backup{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<div class="brand">Heart<span>Host</span></div>
+<nav class="nav">
+<a href="dashboard.html">Overview</a>
+<a href="server.html">My Servers</a>
+<a href="console.html">Console</a>
+<a href="resources.html">Resources</a>
+<a href="files.html">File Manager</a>
+<a href="backups.html" class="active">Backup Manager</a>
+<a href="worlds.html">World Manager</a>
+<a href="plugins.html">Plugin Manager</a>
+<a href="software.html">Software & Version</a>
+<a href="create.html">+ Create Server</a>
+<a href="index.html">Back to Website</a>
+</nav>
+</aside>
+
+<main class="main">
+<h1>Backup Manager</h1>
+<p class="subtitle">Protect your Minecraft server worlds and data.</p>
+
+<div class="notice">
+<strong>Demo mode:</strong> Backup actions are previews only. Files are not uploaded to HeartHost storage, and real backups cannot be restored until hosting hardware is connected.
+</div>
+
+<div class="grid">
+<div class="stat"><small>BACKUPS</small><strong id="total">0</strong></div>
+<div class="stat"><small>SELECTED FILES</small><strong id="size">0 MB</strong></div>
+<div class="stat"><small>BACKUP STATUS</small><strong style="font-size:16px">Not connected</strong></div>
+</div>
+
+<section class="panel">
+<h2>Upload a Backup</h2>
+<div class="upload">
+<strong>Select a backup from your computer</strong>
+<p>Supported formats: ZIP, TAR.GZ and TGZ</p>
+<label for="backupFile"><button type="button">Choose Backup</button></label>
+<input id="backupFile" type="file" accept=".zip,.tar.gz,.tgz">
+<p id="fileName">No file selected</p>
+<button id="uploadBtn" disabled>Save Backup Preview</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Create a Backup</h2>
+<p class="subtitle">Create a preview of a new server backup.</p>
+<input id="backupName" type="text" placeholder="Backup name, e.g. Survival-World">
+<button onclick="createBackup()">Create Backup Preview</button>
+</section>
+
+<section class="panel">
+<h2>Backup Storage</h2>
+<div class="bar"><div id="storageBar"></div></div>
+<p class="subtitle" id="storageInfo">No backup files stored on HeartHost yet.</p>
+</section>
+
+<section class="panel">
+<h2>Your Backups</h2>
+<div id="backupList" class="empty">No backups yet.</div>
+</section>
+
+<p class="footer">HeartHost © 2026 · Backup Manager</p>
+</main>
+
+<script>
+let backups=[];
+let selectedFile=null;
+
+function formatSize(bytes){
+ return bytes>=1024*1024
+ ?(bytes/1024/1024).toFixed(2)+" MB"
+ :(bytes/1024).toFixed(1)+" KB";
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+const fileInput=document.getElementById("backupFile");
+const uploadBtn=document.getElementById("uploadBtn");
+
+fileInput.addEventListener("change",()=>{
+ selectedFile=fileInput.files[0]||null;
+
+ if(!selectedFile){
+  uploadBtn.disabled=true;
+  document.getElementById("fileName").textContent="No file selected";
+  return;
+ }
+
+ if(!/(\.zip|\.tar\.gz|\.tgz)$/i.test(selectedFile.name)){
+  alert("Please select a ZIP, TAR.GZ or TGZ file.");
+  selectedFile=null;
+  fileInput.value="";
+  uploadBtn.disabled=true;
+  return;
+ }
+
+ document.getElementById("fileName").textContent=
+ selectedFile.name+" · "+formatSize(selectedFile.size);
+
+ uploadBtn.disabled=false;
+});
+
+uploadBtn.addEventListener("click",()=>{
+ if(!selectedFile)return;
+
+ backups.push({
+  name:selectedFile.name,
+  size:selectedFile.size,
+  type:"Selected locally"
+ });
+
+ selectedFile=null;
+ fileInput.value="";
+ uploadBtn.disabled=true;
+ document.getElementById("fileName").textContent="No file selected";
+ renderBackups();
+
+ alert("Backup preview added. The file has not been uploaded to HeartHost storage.");
+});
+
+function createBackup(){
+ const name=document.getElementById("backupName").value.trim();
+ if(!name){
+  alert("Enter a backup name first.");
+  return;
+ }
+
+ backups.push({name:name+".zip",size:0,type:"Creation preview"});
+ document.getElementById("backupName").value="";
+ renderBackups();
+ alert("Backup preview created. No server files were copied.");
+}
+
+function downloadBackup(index){
+ alert("This backup is only a preview. No stored backup file is available to download.");
+}
+
+function restoreBackup(){
+ alert("Restore is unavailable until real backup storage and a Minecraft server are connected.");
+}
+
+function deleteBackup(index){
+ if(!confirm("Delete this backup preview?"))return;
+ backups.splice(index,1);
+ renderBackups();
+}
+
+function renderBackups(){
+ const list=document.getElementById("backupList");
+ const total=backups.length;
+ const bytes=backups.reduce((sum,b)=>sum+b.size,0);
+
+ document.getElementById("total").textContent=total;
+ document.getElementById("size").textContent=(bytes/1024/1024).toFixed(2)+" MB";
+ document.getElementById("storageInfo").textContent=
+ "Selected file sizes: "+formatSize(bytes)+". Not uploaded to server storage.";
+
+ document.getElementById("storageBar").style.width=
+ Math.min(bytes/(1024*1024*1024)*100,100)+"%";
+
+ if(!total){
+  list.innerHTML='<div class="empty">No backups yet.</div>';
+  return;
+ }
+
+ list.innerHTML=backups.map((b,i)=>`
+  <div class="backup">
+   <div>
+    <h3>${escapeHTML(b.name)}</h3>
+    <p>${formatSize(b.size)} · ${escapeHTML(b.type)}</p>
+   </div>
+   <div class="actions">
+    <button class="secondary" onclick="downloadBackup(${i})">Download</button>
+    <button class="secondary" onclick="restoreBackup()">Restore</button>
+    <button class="danger" onclick="deleteBackup(${i})">Delete</button>
+   </div>
+  </div>
+ `).join("");
+}
+
+renderBackups();
+</script>
+</body>
+</html>
