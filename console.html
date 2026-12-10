@@ -3,72 +3,139 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Console | HeartHost</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0d12;color:#eee;font-family:Arial,sans-serif}
-header{height:70px;background:#11141c;border-bottom:1px solid #292d38;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
-.logo{font-size:23px;font-weight:bold}.logo span{color:#ed4054}
-a{color:#aaa;text-decoration:none}
-main{max-width:1100px;margin:40px auto;padding:0 20px}
-h1{font-size:28px;margin-bottom:8px}
-.muted{color:#9296a3;font-size:14px}
-.panel{margin-top:25px;background:#141720;border:1px solid #292d38;border-radius:9px;padding:20px}
-.status{display:inline-flex;align-items:center;gap:8px;color:#e1b875;font-size:13px;margin-top:15px}
-.dot{width:8px;height:8px;border-radius:50%;background:#d5a34e}
-.console{background:#080a0e;border:1px solid #292d38;border-radius:6px;padding:18px;height:390px;overflow:auto;color:#b8c2c8;font-family:Consolas,monospace;font-size:13px;line-height:1.9;margin-top:18px}
-.green{color:#7fd49b}.red{color:#ed7884}.yellow{color:#e5c17b}
-.controls{display:flex;gap:10px;margin-top:15px}
-input{flex:1;min-width:0;background:#0b0d12;border:1px solid #343846;border-radius:5px;padding:13px;color:white}
-button{background:#e83d52;color:white;border:0;padding:12px 17px;border-radius:5px;cursor:pointer}
-.secondary{background:#292e3a}
-.note{margin-top:17px;color:#c7a978;font-size:13px;line-height:1.6}
+*{box-sizing:border-box}
+body{margin:0;background:#090d15;color:#eef2fa;font-family:Arial,sans-serif}
+.sidebar{position:fixed;left:0;top:0;width:230px;height:100vh;background:#0d1420;border-right:1px solid #202a3a;padding:25px 16px}
+.brand{font-size:23px;font-weight:800;margin-bottom:35px}
+.brand span{color:#f04452}
+.nav a{display:block;color:#9ba9bd;text-decoration:none;padding:13px 14px;border-radius:8px;margin:5px 0;font-size:14px}
+.nav a:hover,.nav a.active{background:#241820;color:white}
+.nav a.active{border-left:3px solid #ef4554}
+.main{margin-left:230px;padding:38px;max-width:1300px}
+h1{margin:0 0 9px;font-size:29px}
+.subtitle{color:#8996aa;font-size:14px;margin-bottom:27px}
+.panel{background:#101925;border:1px solid #263347;border-radius:12px;padding:20px;margin-bottom:20px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.status{color:#f1c36a;font-size:12px}
+.dot{display:inline-block;width:8px;height:8px;background:#e9ad42;border-radius:50%;margin-right:7px}
+button{border:0;border-radius:7px;padding:11px 16px;color:white;background:#e94251;font-weight:700;cursor:pointer}
+button:hover{opacity:.85}
+.secondary{background:#243247}
+.danger{background:#6c2832}
+.terminal{background:#060a10;border:1px solid #202d3d;border-radius:9px;height:390px;overflow-y:auto;padding:18px;font-family:Consolas,monospace;font-size:13px;line-height:1.9;color:#b8c9d8}
+.line{white-space:pre-wrap;overflow-wrap:anywhere}
+.system{color:#8da8bd}
+.error{color:#f17d84}
+.success{color:#e9bc6a}
+.command{color:#8fe1a5}
+.inputrow{display:flex;gap:10px;margin-top:14px}
+input{flex:1;min-width:0;background:#080e18;border:1px solid #29374a;border-radius:7px;padding:13px;color:white;outline:none}
+input:focus{border-color:#ed4554}
+.notice{color:#d5bdc3;background:#191923;border:1px solid #42313b;border-radius:8px;padding:13px;font-size:12px;line-height:1.6;margin-bottom:17px}
+.footer{font-size:11px;color:#66758a;margin-top:25px}
+@media(max-width:750px){
+.sidebar{position:relative;width:100%;height:auto;padding:15px}
+.brand{margin-bottom:10px}
+.nav{display:flex;overflow:auto}
+.nav a{white-space:nowrap}
+.main{margin:0;padding:20px}
+.terminal{height:330px}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">Heart<span>Host</span></div>
-<a href="dashboard.html">← Dashboard</a>
-</header>
-<main>
-<h1>Server Console</h1>
-<p class="muted">View server output and send commands.</p>
-<div class="status"><span class="dot"></span> Waiting for server connection</div>
+<aside class="sidebar">
+<div class="brand">Heart<span>Host</span></div>
+<nav class="nav">
+<a href="dashboard.html">Overview</a>
+<a href="server.html">My Servers</a>
+<a href="console.html" class="active">Console</a>
+<a href="resources.html">Resources</a>
+<a href="files.html">File Manager</a>
+<a href="worlds.html">World Manager</a>
+<a href="plugins.html">Plugin Manager</a>
+<a href="software.html">Software & Version</a>
+<a href="create.html">+ Create Server</a>
+<a href="index.html">Back to Website</a>
+</nav>
+</aside>
 
-<div class="panel">
+<main class="main">
+<h1>Server Console</h1>
+<p class="subtitle">View server output and enter commands.</p>
+
+<div class="notice">
+<strong>Demo mode:</strong> This terminal is a visual preview. Commands are not sent to a Minecraft server because hosting hardware is not connected yet.
+</div>
+
+<section class="panel">
+<div class="toolbar">
+<div class="status"><span class="dot"></span>Not connected</div>
+<div>
+<button onclick="showAction('Start')">Start</button>
+<button class="secondary" onclick="showAction('Restart')">Restart</button>
+<button class="danger" onclick="showAction('Stop')">Stop</button>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<div class="toolbar" style="margin-bottom:15px">
 <strong>Console Output</strong>
-<div class="console" id="console">
-<div class="yellow">[HeartHost] Console interface loaded.</div>
-<div>[HeartHost] Waiting for server connection...</div>
-<div>[HeartHost] Live logs will appear here when the backend is connected.</div>
+<button class="secondary" onclick="clearConsole()">Clear Console</button>
 </div>
-<div class="controls">
-<input id="command" placeholder="Enter a server command..." autocomplete="off">
+
+<div class="terminal" id="terminal">
+<div class="line system">HeartHost Console [Demo]</div>
+<div class="line system">Waiting for Minecraft hosting connection...</div>
+<div class="line success">[HeartHost] Console interface loaded.</div>
+<div class="line error">[HeartHost] No Minecraft server process connected.</div>
+</div>
+
+<div class="inputrow">
+<input id="command" placeholder="Enter a Minecraft command..." autocomplete="off">
 <button onclick="sendCommand()">Send</button>
-<button class="secondary" onclick="clearConsole()">Clear</button>
 </div>
-<p class="note">This is currently a visual console preview. Commands are not sent to a Minecraft server until HeartHost is connected to real server infrastructure.</p>
-</div>
+</section>
+<p class="footer">HeartHost © 2026 · Console</p>
 </main>
+
 <script>
+const terminal=document.getElementById("terminal");
+const commandInput=document.getElementById("command");
+
+function addLine(message,type="system"){
+ const line=document.createElement("div");
+ line.className="line "+type;
+ line.textContent=message;
+ terminal.appendChild(line);
+ terminal.scrollTop=terminal.scrollHeight;
+}
+
 function sendCommand(){
-const input=document.getElementById("command");
-const command=input.value.trim();
-if(!command)return;
-const output=document.getElementById("console");
-const line=document.createElement("div");
-line.textContent="[Preview] Command not sent: "+command;
-line.className="yellow";
-output.appendChild(line);
-output.scrollTop=output.scrollHeight;
-input.value="";
+ const command=commandInput.value.trim();
+ if(!command)return;
+
+ addLine("> "+command,"command");
+ addLine("[Demo] Command not sent. No Minecraft server is connected.","error");
+ commandInput.value="";
 }
+
+function showAction(action){
+ addLine("[HeartHost] "+action+" requested.","success");
+ addLine("[Demo] "+action+" is unavailable until hosting hardware is connected.","error");
+}
+
 function clearConsole(){
-document.getElementById("console").innerHTML="<div>[HeartHost] Console cleared.</div>";
+ terminal.innerHTML="";
+ addLine("[HeartHost] Console cleared.","system");
 }
-document.getElementById("command").addEventListener("keydown",function(e){
-if(e.key==="Enter")sendCommand();
+
+commandInput.addEventListener("keydown",event=>{
+ if(event.key==="Enter")sendCommand();
 });
 </script>
 </body>
