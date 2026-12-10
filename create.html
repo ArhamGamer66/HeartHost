@@ -3,38 +3,86 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Create Server | HeartHost</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0d12;color:#eee;font-family:Arial,sans-serif}
-header{height:70px;background:#11141c;border-bottom:1px solid #292d38;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
-.logo{font-size:23px;font-weight:bold}.logo span{color:#ed4054}
-a{color:#aaa;text-decoration:none}
-main{max-width:760px;margin:40px auto;padding:0 20px}
-h1{font-size:28px;margin-bottom:8px}
-.muted{color:#9296a3;font-size:14px;line-height:1.6}
-.panel{background:#141720;border:1px solid #292d38;border-radius:9px;padding:25px;margin-top:25px}
-label{display:block;color:#bbb;font-size:13px;margin:20px 0 9px}
-input,select{width:100%;padding:14px;background:#0b0d12;color:white;border:1px solid #343846;border-radius:5px}
-button{margin-top:25px;background:#e83d52;color:white;border:0;padding:14px 20px;border-radius:5px;font-weight:bold;cursor:pointer;width:100%}
-.notice{background:#211b15;border:1px solid #57432c;color:#d6b58a;padding:15px;border-radius:6px;font-size:13px;line-height:1.6;margin-top:20px}
-#result{margin-top:18px;color:#e1b875;font-size:14px;line-height:1.6}
+*{box-sizing:border-box}
+body{margin:0;background:#090d15;color:#eef2fa;font-family:Arial,sans-serif}
+.sidebar{position:fixed;left:0;top:0;width:230px;height:100vh;background:#0d1420;border-right:1px solid #202a3a;padding:25px 16px}
+.brand{font-size:23px;font-weight:800;margin-bottom:35px}
+.brand span{color:#f04452}
+.nav a{display:block;color:#9ba9bd;text-decoration:none;padding:13px 14px;border-radius:8px;margin:5px 0;font-size:14px}
+.nav a:hover,.nav a.active{background:#241820;color:white}
+.nav a.active{border-left:3px solid #ef4554}
+.main{margin-left:230px;padding:38px;max-width:1200px}
+h1{margin:0 0 9px;font-size:29px}
+.subtitle{color:#8996aa;margin-bottom:30px;font-size:14px}
+.notice{background:#191923;border:1px solid #42313b;padding:14px 16px;border-radius:9px;color:#d5bdc3;font-size:13px;margin-bottom:24px;line-height:1.6}
+.panel{background:#101925;border:1px solid #202c3d;border-radius:12px;padding:25px;margin-bottom:22px}
+.panel h2{font-size:17px;margin:0 0 22px}
+label{display:block;font-size:13px;color:#b7c2d2;margin-bottom:9px}
+input,select{width:100%;background:#0a111c;border:1px solid #29374a;border-radius:7px;padding:13px;color:white;outline:none;margin-bottom:21px}
+input:focus,select:focus{border-color:#ed4554}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ram-options{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.ram{background:#0b121d;border:1px solid #29374a;border-radius:8px;padding:15px;text-align:center;cursor:pointer;color:#b9c5d6}
+.ram.selected{border-color:#ed4554;background:#291820;color:white}
+.ram strong{display:block;font-size:18px;margin-bottom:5px}
+.ram small{font-size:11px;color:#8996aa}
+button{background:#e94251;border:0;border-radius:7px;padding:13px 20px;color:white;font-weight:700;cursor:pointer}
+button:hover{background:#ff5665}
+.server{background:#0b131e;border:1px solid #263347;border-radius:9px;padding:17px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.server h3{font-size:15px;margin:0 0 7px}
+.server p{font-size:12px;color:#91a0b4;margin:0}
+.status{font-size:11px;color:#f2c66b;background:#332a18;padding:6px 9px;border-radius:20px}
+.empty{color:#8492a6;font-size:13px;padding:12px 0}
+.footer{font-size:11px;color:#66758a;margin-top:25px}
+@media(max-width:750px){
+.sidebar{position:relative;width:100%;height:auto;padding:15px}
+.brand{margin-bottom:10px}
+.nav{display:flex;overflow:auto}
+.nav a{white-space:nowrap}
+.main{margin:0;padding:20px}
+.grid{grid-template-columns:1fr}
+.ram-options{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">Heart<span>Host</span></div>
-<a href="dashboard.html">← Dashboard</a>
-</header>
-<main>
-<h1>Create a Minecraft Server</h1>
-<p class="muted">Set up your new server with HeartHost.</p>
 
-<div class="panel">
+<aside class="sidebar">
+<div class="brand">Heart<span>Host</span></div>
+<nav class="nav">
+<a href="dashboard.html">Overview</a>
+<a href="server.html">My Servers</a>
+<a href="console.html">Console</a>
+<a href="resources.html">Resources</a>
+<a href="files.html">File Manager</a>
+<a href="worlds.html">World Manager</a>
+<a href="plugins.html">Plugin Manager</a>
+<a href="software.html">Software & Version</a>
+<a class="active" href="create.html">+ Create Server</a>
+<a href="index.html">Back to Website</a>
+</nav>
+</aside>
+
+<main class="main">
+<h1>Create a Server</h1>
+<p class="subtitle">Configure your new Minecraft server.</p>
+
+<div class="notice">
+<strong>Demo mode:</strong> You can configure and save server previews here.
+Actual Minecraft server creation will be connected when hosting hardware is available.
+</div>
+
+<section class="panel">
+<h2>Server Configuration</h2>
+
 <label for="serverName">Server Name</label>
-<input id="serverName" maxlength="24" placeholder="My Minecraft Server">
+<input id="serverName" maxlength="30" placeholder="My Minecraft Server">
 
+<div class="grid">
+<div>
 <label for="software">Server Software</label>
 <select id="software">
 <option>Paper</option>
@@ -44,56 +92,117 @@ button{margin-top:25px;background:#e83d52;color:white;border:0;padding:14px 20px
 <option>Fabric</option>
 <option>Forge</option>
 </select>
-
+</div>
+<div>
 <label for="version">Minecraft Version</label>
 <select id="version">
 <option>1.21.11</option>
 <option>1.21.10</option>
 <option>1.21.8</option>
+<option>1.21.5</option>
 <option>1.21.4</option>
-<option>1.21.1</option>
-<option>1.20.6</option>
 <option>1.20.4</option>
-<option>1.20.1</option>
-<option>1.19.4</option>
-<option>1.18.2</option>
-<option>1.16.5</option>
-<option>1.12.2</option>
 </select>
-
-<label for="ram">RAM Allocation</label>
-<select id="ram">
-<option value="2">2 GB</option>
-<option value="4">4 GB</option>
-<option value="6">6 GB</option>
-<option value="8">8 GB</option>
-<option value="10">10 GB</option>
-<option value="12">12 GB</option>
-</select>
-
-<div class="notice">
-<strong>Resource availability:</strong> RAM and storage options are design previews. Actual limits depend on the hardware HeartHost has available.
+</div>
 </div>
 
-<button onclick="createServer()">Create Server</button>
-<div id="result"></div>
+<label>Memory (RAM)</label>
+<div class="ram-options">
+<div class="ram selected" data-ram="1"><strong>1 GB</strong><small>Basic</small></div>
+<div class="ram" data-ram="2"><strong>2 GB</strong><small>Free plan limit</small></div>
+<div class="ram" data-ram="4"><strong>4 GB</strong><small>Paid plan preview</small></div>
+<div class="ram" data-ram="8"><strong>8 GB</strong><small>Paid plan preview</small></div>
 </div>
+
+<button id="createBtn">Create Server Preview</button>
+</section>
+
+<section class="panel">
+<h2>Your Server Previews</h2>
+<div id="serverList" class="empty">No server previews created yet.</div>
+</section>
+
+<p class="footer">HeartHost © 2026 · Server configurations are saved in this browser only.</p>
 </main>
+
 <script>
-function createServer(){
-const name=document.getElementById("serverName").value.trim();
-const software=document.getElementById("software").value;
-const version=document.getElementById("version").value;
-const ram=document.getElementById("ram").value;
-const result=document.getElementById("result");
+let selectedRam = 1;
 
-if(!name){
-alert("Please enter a server name.");
-return;
+document.querySelectorAll(".ram").forEach(option=>{
+ option.addEventListener("click",()=>{
+  document.querySelectorAll(".ram").forEach(item=>item.classList.remove("selected"));
+  option.classList.add("selected");
+  selectedRam = Number(option.dataset.ram);
+ });
+});
+
+function getServers(){
+ try{return JSON.parse(localStorage.getItem("hearthost_demo_servers") || "[]")}
+ catch{return []}
 }
 
-result.textContent="Your setup preview: "+name+" | "+software+" | Minecraft "+version+" | "+ram+" GB RAM. Server creation is not connected to hosting hardware yet.";
+function showServers(){
+ const list=document.getElementById("serverList");
+ const servers=getServers();
+
+ if(!servers.length){
+  list.innerHTML='<div class="empty">No server previews created yet.</div>';
+  return;
+ }
+
+ list.innerHTML=servers.map(server=>`
+  <div class="server">
+   <div>
+    <h3>${escapeHTML(server.name)}</h3>
+    <p>${escapeHTML(server.software)} · ${escapeHTML(server.version)} · ${server.ram} GB RAM</p>
+   </div>
+   <span class="status">Preview only</span>
+  </div>
+ `).join("");
 }
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
+
+document.getElementById("createBtn").addEventListener("click",()=>{
+ const name=document.getElementById("serverName").value.trim();
+ const software=document.getElementById("software").value;
+ const version=document.getElementById("version").value;
+
+ if(!name){
+  alert("Please enter a server name.");
+  return;
+ }
+
+ if(selectedRam>2){
+  alert("Higher RAM plans are previews for now. The free plan limit is 2 GB.");
+  return;
+ }
+
+ const servers=getServers();
+
+ if(servers.length>=5){
+  alert("Demo limit reached. You can save up to 5 server previews.");
+  return;
+ }
+
+ servers.push({
+  name,
+  software,
+  version,
+  ram:selectedRam
+ });
+
+ localStorage.setItem("hearthost_demo_servers",JSON.stringify(servers));
+ document.getElementById("serverName").value="";
+ showServers();
+ alert("Server preview saved successfully!");
+});
+
+showServers();
 </script>
 </body>
 </html>
