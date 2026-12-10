@@ -3,69 +3,119 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Resources | HeartHost</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0d12;color:#eee;font-family:Arial,sans-serif}
-header{height:70px;background:#11141c;border-bottom:1px solid #292d38;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
-.logo{font-size:23px;font-weight:bold}.logo span{color:#ed4054}
-a{color:#aaa;text-decoration:none}
-main{max-width:1050px;margin:40px auto;padding:0 20px}
-h1{font-size:28px;margin-bottom:8px}
-.muted{color:#9296a3;font-size:14px;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:25px}
-.card{background:#141720;border:1px solid #292d38;border-radius:9px;padding:22px}
-.card h3{font-size:15px;color:#bbb;font-weight:normal}
-.value{font-size:29px;font-weight:bold;margin:16px 0 7px}
-.small{font-size:12px;color:#9296a3}
-.bar{height:8px;background:#292e3a;border-radius:10px;margin-top:18px;overflow:hidden}
-.fill{height:100%;width:0;background:#e83d52;border-radius:10px}
-.status{display:inline-block;margin-top:25px;background:#211b15;color:#d6b58a;padding:12px 15px;border-radius:5px;font-size:13px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
+*{box-sizing:border-box}
+body{margin:0;background:#090d15;color:#eef2fa;font-family:Arial,sans-serif}
+.sidebar{position:fixed;left:0;top:0;width:230px;height:100vh;background:#0d1420;border-right:1px solid #202a3a;padding:25px 16px}
+.brand{font-size:23px;font-weight:800;margin-bottom:35px}
+.brand span{color:#f04452}
+.nav a{display:block;color:#9ba9bd;text-decoration:none;padding:13px 14px;border-radius:8px;margin:5px 0;font-size:14px}
+.nav a:hover,.nav a.active{background:#241820;color:white}
+.nav a.active{border-left:3px solid #ef4554}
+.main{margin-left:230px;padding:38px;max-width:1300px}
+h1{font-size:29px;margin:0 0 9px}
+.subtitle{color:#8996aa;font-size:14px;margin-bottom:27px}
+.notice{background:#191923;border:1px solid #42313b;padding:14px 16px;border-radius:9px;color:#d5bdc3;font-size:13px;line-height:1.6;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:#101925;border:1px solid #263347;border-radius:12px;padding:22px}
+.card h2{font-size:15px;margin:0 0 16px}
+.value{font-size:28px;font-weight:800;margin-bottom:7px}
+.muted{color:#8997aa;font-size:12px}
+.bar{height:9px;background:#263347;border-radius:20px;overflow:hidden;margin:16px 0 10px}
+.fill{height:100%;width:0;background:#e94251;border-radius:20px}
+.smallgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:17px}
+.smallcard{background:#101925;border:1px solid #263347;border-radius:10px;padding:18px}
+.smallcard small{color:#8997aa;font-size:11px}
+.smallcard strong{display:block;font-size:22px;margin-top:10px}
+.tag{font-size:10px;color:#f1c36a;margin-top:10px}
+.footer{font-size:11px;color:#66758a;margin-top:30px}
+@media(max-width:750px){
+.sidebar{position:relative;width:100%;height:auto;padding:15px}
+.brand{margin-bottom:10px}
+.nav{display:flex;overflow:auto}
+.nav a{white-space:nowrap}
+.main{margin:0;padding:20px}
+.grid{grid-template-columns:1fr}
+.smallgrid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">Heart<span>Host</span></div>
-<a href="dashboard.html">← Dashboard</a>
-</header>
-<main>
-<h1>Server Resources</h1>
-<p class="muted">Monitor your server's hardware usage and resource limits.</p>
+
+<aside class="sidebar">
+<div class="brand">Heart<span>Host</span></div>
+<nav class="nav">
+<a href="dashboard.html">Overview</a>
+<a href="server.html">My Servers</a>
+<a href="console.html">Console</a>
+<a href="resources.html" class="active">Resources</a>
+<a href="files.html">File Manager</a>
+<a href="worlds.html">World Manager</a>
+<a href="plugins.html">Plugin Manager</a>
+<a href="software.html">Software & Version</a>
+<a href="create.html">+ Create Server</a>
+<a href="index.html">Back to Website</a>
+</nav>
+</aside>
+
+<main class="main">
+<h1>Resource Usage</h1>
+<p class="subtitle">Monitor your Minecraft server resources.</p>
+
+<div class="notice">
+<strong>Demo data:</strong> These are sample statistics for the panel preview. Real RAM, CPU, disk, network and player measurements require a connected Minecraft server.
+</div>
 
 <div class="grid">
 <div class="card">
-<h3>Memory (RAM)</h3>
-<div class="value">-- GB</div>
-<div class="small">Usage / Total allocated</div>
+<h2>Memory Usage</h2>
+<div class="value">-- <span class="muted">/ -- GB</span></div>
 <div class="bar"><div class="fill"></div></div>
+<div class="muted">Waiting for server connection</div>
 </div>
 
 <div class="card">
-<h3>CPU Usage</h3>
-<div class="value">-- %</div>
-<div class="small">Current processor usage</div>
+<h2>CPU Usage</h2>
+<div class="value">--%</div>
 <div class="bar"><div class="fill"></div></div>
+<div class="muted">Waiting for server connection</div>
 </div>
 
 <div class="card">
-<h3>Disk Storage</h3>
-<div class="value">-- GB</div>
-<div class="small">Used / Total available</div>
+<h2>Disk Usage</h2>
+<div class="value">-- <span class="muted">/ -- GB</span></div>
 <div class="bar"><div class="fill"></div></div>
+<div class="muted">Waiting for server connection</div>
 </div>
 
 <div class="card">
-<h3>Online Players</h3>
-<div class="value">-- / --</div>
-<div class="small">Currently connected players</div>
-<div class="bar"><div class="fill"></div></div>
+<h2>Network Traffic</h2>
+<div class="value">-- <span class="muted">MB/s</span></div>
+<div class="muted">Upload and download statistics unavailable</div>
 </div>
 </div>
 
-<div class="status">Waiting for server hardware connection</div>
-<p class="muted" style="margin-top:18px">Live statistics will appear after HeartHost is connected to real server hardware and monitoring services.</p>
+<div class="smallgrid">
+<div class="smallcard">
+<small>ONLINE PLAYERS</small>
+<strong>-- / --</strong>
+<div class="tag">Not connected</div>
+</div>
+<div class="smallcard">
+<small>SERVER UPTIME</small>
+<strong>--</strong>
+<div class="tag">Not connected</div>
+</div>
+<div class="smallcard">
+<small>SERVER STATUS</small>
+<strong>Offline</strong>
+<div class="tag">No hosting connection</div>
+</div>
+</div>
+
+<p class="footer">HeartHost © 2026 · Resource Monitoring</p>
 </main>
 </body>
 </html>
